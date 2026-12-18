@@ -1,0 +1,121 @@
+.admin-users .admin-users-search {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: 520px;
+}
+
+.admin-users .admin-users-search label {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.admin-users .admin-users-search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #d8d6e7;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.admin-users button {
+  min-height: 44px;
+}
+
+.admin-users .admin-users-count,
+.admin-users .admin-users-created > span:first-child,
+.admin-users .admin-users-name > span {
+  color: #626577;
+}
+
+.admin-users .admin-users-feedback {
+  color: #245f46;
+}
+
+.admin-users .admin-users-list {
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid #ececf4;
+  list-style: none;
+}
+
+.admin-users .admin-users-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) 75px auto;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid #ececf4;
+}
+
+.admin-users .admin-users-name,
+.admin-users .admin-users-created {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.admin-users .admin-users-name strong {
+  font-size: 15px;
+}
+
+.admin-users .admin-users-status {
+  justify-self: start;
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: #e9f5ee;
+  color: #245f46;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-users .admin-users-status[data-disabled="true"] {
+  background: #f8eee2;
+  color: #77461c;
+}
+
+.admin-users .admin-users-action {
+  min-width: 82px;
+}
+
+.admin-users .admin-users-pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 13px;
+}
+
+.admin-users .admin-users-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 680px) {
+  .admin-users .admin-users-list li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+  }
+
+  .admin-users .admin-users-status {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .admin-users .admin-users-pages {
+    justify-content: center;
+  }
+}

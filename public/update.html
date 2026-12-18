@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-store"><title>Wordy · 更新页面</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f7fb;font:16px -apple-system,BlinkMacSystemFont,sans-serif;color:#39344b}main{max-width:420px;background:white;border:1px solid #e7e1f2;border-radius:20px;padding:32px;margin:20px}p{line-height:1.8;color:#867d98}button{padding:12px 18px;border:0;background:#7166e8;color:white;border-radius:10px;font:inherit;cursor:pointer}</style></head>
+<body><main><h1>正在更新 Wordy</h1><p id="status" role="status">正在移除旧版页面缓存。你的学习数据和已下载录音会保留。</p><button id="retry" hidden>重试更新</button></main>
+<script>
+async function update(){
+ const status=document.getElementById('status'),retry=document.getElementById('retry');retry.hidden=true;
+ try{
+  if('serviceWorker' in navigator){const registrations=await navigator.serviceWorker.getRegistrations();for(const registration of registrations){const worker=registration.active||registration.waiting||registration.installing;if(worker&&new URL(worker.scriptURL).pathname==='/sw.js')await registration.unregister()}}
+  if('caches' in window){for(const name of await caches.keys()){if(name.startsWith('wordy-shell-'))await caches.delete(name)}}
+  status.textContent='更新完成，正在打开最新页面…';location.replace('/?updated='+Date.now());
+ }catch(error){status.textContent='更新未完成，请确认本地服务已运行后重试。学习数据未被删除。';retry.hidden=false}
+}
+document.getElementById('retry').onclick=update;update();
+</script></body></html>

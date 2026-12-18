@@ -1,0 +1,85 @@
+/* R09 学生「我的」：进度聚合 + 学习偏好 + 家长入口/安全退出。位于 src/ 根目录（见 student-shell.css 头注）。 */
+.student-profile {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.student-profile-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.student-profile-head h2 {
+  margin: 0;
+}
+.student-profile-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+.student-profile-stat {
+  border: 1px solid var(--wc-border);
+  border-radius: 14px;
+  background: var(--wc-surface);
+  padding: 12px 14px;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.student-profile-stat b {
+  font-size: 22px;
+  color: var(--wc-text-accent);
+}
+.student-profile-stat span {
+  font-size: 13px;
+  color: var(--wc-text-2);
+}
+.student-profile-section {
+  display: grid;
+  gap: 12px;
+}
+.student-profile-section h3 {
+  margin: 0;
+}
+.student-profile-pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-height: 44px;
+}
+.student-profile-pref-row > span {
+  font-weight: 650;
+}
+.student-profile-pref-row select {
+  min-height: 44px;
+  font-size: 15px;
+  border-radius: 10px;
+  border: 1px solid var(--wc-border);
+  background: var(--wc-surface);
+  color: var(--wc-text);
+  padding: 8px 10px;
+}
+.student-profile-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.student-profile-actions button {
+  min-height: 48px;
+  font-size: 15px;
+}
+.student-profile-logout-confirm {
+  display: grid;
+  gap: 10px;
+  border: 1px solid var(--wc-border);
+  border-radius: 14px;
+  background: var(--wc-surface-2, var(--wc-surface));
+  padding: 14px 16px;
+}
+.student-profile-logout-confirm p {
+  margin: 0;
+}

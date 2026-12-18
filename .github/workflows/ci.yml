@@ -1,0 +1,75 @@
+name: CI
+
+"on":
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    name: Go
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # 版本与 go.mod toolchain (go1.26.11) 一致。
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.26.11"
+          cache: true
+
+      - name: Check gofmt
+        run: |
+          unformatted="$(gofmt -l cmd internal)"
+          if [ -n "$unformatted" ]; then
+            echo "以下文件未通过 gofmt，请先运行 gofmt -w 后再提交："
+            echo "$unformatted"
+            exit 1
+          fi
+
+      # cmd/tts-go 依赖 sherpa-onnx 原生库（模型与本机动态库不在最小 CI）
+      # 且完整发布需额外原生准备，故最小 CI 只 vet/test 可行纯 Go 包
+      # cmd/api 与 cmd/audio-baseline，不假装覆盖 tts-go。
+      - name: Go vet
+        run: go vet ./cmd/api ./cmd/audio-baseline
+
+      # 非测试构建必须独立于 go test：同包 _test.go 定义的符号会被测试编译
+      # 纳入而掩盖生产构建不可见的引用（syncV2ChangeItem 曾误定义于测试文件，
+      # go test/vet 全过但 go build 失败、服务无法启动）。tts-go 依赖原生库除外。
+      - name: Go build
+        run: go build ./cmd/api ./cmd/audio-baseline ./internal/...
+
+      - name: Go test
+        run: go test ./cmd/api ./cmd/audio-baseline
+
+      # race 只抽样认证/管理员/legacy 边界测试：本地全量 race 跑满 10 分钟超时
+      # （普通 test 约 90 秒，bcrypt 成本下 race 放大显著），抽样约 1 分钟。
+      - name: Go test (race sample, cmd/api)
+        run: go test -race -count=1 -timeout 5m -run 'TestPlatformAdminAndLegacyAdminBoundaries|TestInitAdminCLIIdempotencyAndUserConflict|TestAuthenticationIsolationAndLogout|TestMediaAndLegacyAreScoped' ./cmd/api
+
+  web:
+    name: Web
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      # README 要求 Node 20+；package.json 未声明 engines，@types/node 为 22，故用 22。
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build

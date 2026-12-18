@@ -1,0 +1,292 @@
+[
+  {
+    "name": "复合词性 vi.&vt. 清除后拆义",
+    "ruleVersion": 2,
+    "card": { "type": "word", "word": "run", "meaning": "vi.&vt. 跑", "answers": [] },
+    "mode": "en-to-zh",
+    "answer": "跑",
+    "hint": false,
+    "revealed": false,
+    "expected": "correct"
+  },
+  {
+    "name": "复合词性 n./v. 后保留明确释义 use",
+    "ruleVersion": 2,
+    "card": { "type": "word", "word": "use", "meaning": "n./v. use", "answers": [] },
+    "mode": "en-to-zh",
+    "answer": "use",
+    "hint": false,
+    "revealed": false,
+    "expected": "correct"
+  },
+  {
+    "name": "括号限定不自动删除-苹果水果",
+    "ruleVersion": 2,
+    "card": { "type": "word", "word": "apple", "meaning": "苹果（水果）", "answers": [] },
+    "mode": "en-to-zh",
+    "answer": "苹果",
+    "hint": false,
+    "revealed": false,
+    "expected": "incorrect"
+  },
+  {
+    "name": "括号限定完整释义可答对",
+    "ruleVersion": 2,
+    "card": { "type": "word", "word": "apple", "meaning": "苹果（水果）", "answers": [] },
+    "mode": "en-to-zh",
+    "answer": "苹果（水果）",
+    "hint": false,
+    "revealed": false,
+    "expected": "correct"
+  },
+  {
+    "name": "括号否定不自动删除",
+    "ruleVersion": 2,
+    "card": { "type": "word", "word": "can", "meaning": "（不）可以", "answers": [] },
+    "mode": "en-to-zh",
+    "answer": "可以",
+    "hint": false,
+    "revealed": false,
+    "expected": "incorrect"
+  },
+  {
+    "name": "括号否定完整释义可答对",
+    "ruleVersion": 2,
+    "card": { "type": "word", "word": "can", "meaning": "（不）可以", "answers": [] },
+    "mode": "en-to-zh",
+    "answer": "（不）可以",
+    "hint": false,
+    "revealed": false,
+    "expected": "correct"
+  },
+  {
+    "name": "翻译题缩写展开 Im",
+    "ruleVersion": 2,
+    "card": { "type": "sentence", "word": "I am happy.", "meaning": "我很开心。", "answers": [] },
+    "mode": "translate",
+    "answer": "I'm happy",
+    "hint": false,
+    "revealed": false,
+    "expected": "correct"
+  },
+  {
+    "name": "翻译题缩写展开反向 donot",
+    "ruleVersion": 2,
+    "card": { "type": "sentence", "word": "I do not know.", "meaning": "我不知道。", "answers": [] },
+    "mode": "translate",
+    "answer": "I don't know",
+    "hint": false,
+    "revealed": false,
+    "expected": "correct"
+  },
+  {
+    "name": "翻译题展开形式对缩写卡片同样成立",
+    "ruleVersion": 2,
+    "card": { "type": "sentence", "word": "I'm happy.", "meaning": "我很开心。", "answers": [] },
+    "mode": "translate",
+    "answer": "I am happy",
+    "hint": false,
+    "revealed": false,
+    "expected": "correct"
+  },
+  {
+    "name": "hes 歧义缩写不自动展开",
+    "ruleVersion": 2,
+    "card": { "type": "sentence", "word": "He is happy.", "meaning": "他很开心。", "answers": [] },
+    "mode": "translate",
+    "answer": "He's happy",
+    "hint": false,
+    "revealed": false,
+    "expected": "different"
+  },
+  {
+    "name": "缩写仅翻译题展开-听写不展开",
+    "ruleVersion": 2,
+    "card": { "type": "sentence", "word": "I am happy.", "meaning": "我很开心。", "answers": [] },
+    "mode": "dictation",
+    "answer": "I'm happy",
+    "hint": false,
+    "revealed": false,
+    "expected": "different"
+  },
+  {
+    "name": "句子翻译题逗号可省略",
+    "ruleVersion": 2,
+    "card": { "type": "sentence", "word": "Every day, I eat an apple.", "meaning": "我每天吃一个苹果。", "answers": [] },
+    "mode": "translate",
+    "answer": "Every day I eat an apple.",
+    "hint": false,
+    "revealed": false,
+    "expected": "correct"
+  },
+  {
+    "name": "听写逗号策略严格",
+    "ruleVersion": 2,
+    "card": { "type": "sentence", "word": "Every day, I eat an apple.", "meaning": "我每天吃一个苹果。", "answers": [] },
+    "mode": "dictation",
+    "answer": "Every day I eat an apple.",
+    "hint": false,
+    "revealed": false,
+    "expected": "different"
+  },
+  {
+    "name": "问号保留-句号不能替代问号",
+    "ruleVersion": 2,
+    "card": { "type": "sentence", "word": "Are you happy?", "meaning": "你开心吗？", "answers": [] },
+    "mode": "translate",
+    "answer": "Are you happy.",
+    "hint": false,
+    "revealed": false,
+    "expected": "different"
+  },
+  {
+    "name": "问号保留-无标点不能替代问号",
+    "ruleVersion": 2,
+    "card": { "type": "sentence", "word": "Are you happy?", "meaning": "你开心吗？", "answers": [] },
+    "mode": "translate",
+    "answer": "Are you happy",
+    "hint": false,
+    "revealed": false,
+    "expected": "different"
+  },
+  {
+    "name": "问号完整可答对",
+    "ruleVersion": 2,
+    "card": { "type": "sentence", "word": "Are you happy?", "meaning": "你开心吗？", "answers": [] },
+    "mode": "translate",
+    "answer": "Are you happy?",
+    "hint": false,
+    "revealed": false,
+    "expected": "correct"
+  },
+  {
+    "name": "句末句号可省略",
+    "ruleVersion": 2,
+    "card": { "type": "sentence", "word": "I am happy.", "meaning": "我很开心。", "answers": [] },
+    "mode": "translate",
+    "answer": "I am happy",
+    "hint": false,
+    "revealed": false,
+    "expected": "correct"
+  },
+  {
+    "name": "弯引号缩写翻译题可答对",
+    "ruleVersion": 2,
+    "card": { "type": "sentence", "word": "I am happy.", "meaning": "我很开心。", "answers": [] },
+    "mode": "translate",
+    "answer": "I’m happy",
+    "hint": false,
+    "revealed": false,
+    "expected": "correct"
+  },
+  {
+    "name": "大小写不敏感",
+    "ruleVersion": 2,
+    "card": { "type": "word", "word": "apple", "meaning": "苹果", "answers": [] },
+    "mode": "translate",
+    "answer": "APPLE",
+    "hint": false,
+    "revealed": false,
+    "expected": "correct"
+  },
+  {
+    "name": "hint 答对为 assisted",
+    "ruleVersion": 2,
+    "card": { "type": "word", "word": "apple", "meaning": "苹果", "answers": [] },
+    "mode": "translate",
+    "answer": "apple",
+    "hint": true,
+    "revealed": false,
+    "expected": "assisted"
+  },
+  {
+    "name": "revealed 优先于 hint 与答对",
+    "ruleVersion": 2,
+    "card": { "type": "word", "word": "apple", "meaning": "苹果", "answers": [] },
+    "mode": "translate",
+    "answer": "apple",
+    "hint": true,
+    "revealed": true,
+    "expected": "revealed"
+  },
+  {
+    "name": "revealed 答错仍为 revealed",
+    "ruleVersion": 2,
+    "card": { "type": "word", "word": "apple", "meaning": "苹果", "answers": [] },
+    "mode": "translate",
+    "answer": "wrong",
+    "hint": false,
+    "revealed": true,
+    "expected": "revealed"
+  },
+  {
+    "name": "单词拼写错误 incorrect",
+    "ruleVersion": 2,
+    "card": { "type": "word", "word": "apple", "meaning": "苹果", "answers": [] },
+    "mode": "translate",
+    "answer": "appl",
+    "hint": false,
+    "revealed": false,
+    "expected": "incorrect"
+  },
+  {
+    "name": "不同句子 different 非 incorrect",
+    "ruleVersion": 2,
+    "card": { "type": "sentence", "word": "I eat an apple.", "meaning": "我吃一个苹果。", "answers": [] },
+    "mode": "translate",
+    "answer": "I drink water.",
+    "hint": false,
+    "revealed": false,
+    "expected": "different"
+  },
+  {
+    "name": "英译中句子不同为 different",
+    "ruleVersion": 2,
+    "card": { "type": "sentence", "word": "I eat an apple.", "meaning": "今天有苹果，明天也有。", "answers": [] },
+    "mode": "en-to-zh",
+    "answer": "今天有苹果",
+    "hint": false,
+    "revealed": false,
+    "expected": "different"
+  },
+  {
+    "name": "V1 历史感叹号被吞掉保持 correct",
+    "ruleVersion": 1,
+    "card": { "type": "word", "word": "apple", "meaning": "苹果", "answers": [] },
+    "mode": "translate",
+    "answer": "APPLE!",
+    "hint": false,
+    "revealed": false,
+    "expected": "correct"
+  },
+  {
+    "name": "V2 感叹号保留故 incorrect",
+    "ruleVersion": 2,
+    "card": { "type": "word", "word": "apple", "meaning": "苹果", "answers": [] },
+    "mode": "translate",
+    "answer": "APPLE!",
+    "hint": false,
+    "revealed": false,
+    "expected": "incorrect"
+  },
+  {
+    "name": "V1 历史问号被吞掉保持 correct",
+    "ruleVersion": 1,
+    "card": { "type": "sentence", "word": "Are you happy?", "meaning": "你开心吗？", "answers": [] },
+    "mode": "translate",
+    "answer": "Are you happy.",
+    "hint": false,
+    "revealed": false,
+    "expected": "correct"
+  },
+  {
+    "name": "V1 历史不展开缩写故 different",
+    "ruleVersion": 1,
+    "card": { "type": "sentence", "word": "I am happy.", "meaning": "我很开心。", "answers": [] },
+    "mode": "translate",
+    "answer": "I'm happy",
+    "hint": false,
+    "revealed": false,
+    "expected": "different"
+  }
+]

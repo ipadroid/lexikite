@@ -1,0 +1,591 @@
+/* 今日复习卡片与混排连刷播放器：沿用 Wordy 柔和紫罗兰设计系统 */
+.daily-review-card {
+  margin: 4px 0 14px;
+  padding: 20px 22px;
+  border-radius: 20px;
+  border: 1px solid #e4def7;
+  background: linear-gradient(155deg, #fbfaff 0%, #ffffff 55%, #f6f3ff 100%);
+  box-shadow: 0 10px 30px rgba(84, 70, 175, 0.06);
+}
+
+.daily-review-card.is-completed {
+  border-color: #d1ecdc;
+  background: linear-gradient(155deg, #f6fcf8 0%, #ffffff 60%, #f3f1ff 100%);
+}
+
+.daily-review-card.is-empty {
+  border-color: #e6e2f5;
+  background: linear-gradient(155deg, #faf9ff 0%, #ffffff 100%);
+}
+
+.daily-review-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+.daily-review-title-group {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.daily-review-eyebrow-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.daily-review-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #5e50cf;
+  letter-spacing: 0.3px;
+}
+
+.daily-review-learner-tag,
+.daily-review-date-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #f1eeff;
+  color: #5c51bd;
+}
+
+.daily-review-date-tag {
+  background: #f4f4f8;
+  color: #74708c;
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-review-head h2 {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #292540;
+}
+
+.daily-review-head h2.is-done svg {
+  color: #26935f;
+  flex-shrink: 0;
+}
+
+.daily-review-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.daily-review-start-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(113, 102, 232, 0.24);
+}
+
+.daily-review-refresh-btn {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 11px;
+}
+
+.daily-review-syncing {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #5e50cf;
+}
+
+/* 待复习进度条与题型预览 */
+.daily-review-pending-body {
+  margin-top: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.daily-review-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.daily-review-progress-bar {
+  flex: 1;
+  height: 9px;
+  border-radius: 999px;
+  background: #eae6fa;
+  overflow: hidden;
+}
+
+.daily-review-progress-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7166e8 0%, #9288f5 100%);
+  transition: width 0.25s ease;
+}
+
+.daily-review-progress-text {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #5d5680;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-review-preview-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.daily-review-assignment-note {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #edf8f2;
+  border: 1px solid #ccebd9;
+  color: #1f7b4d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.daily-review-mode-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.daily-review-mode-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e6e1f6;
+  color: #585278;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* 全部完成统一结算卡 */
+.daily-review-done-body {
+  margin-top: 12px;
+  display: grid;
+  gap: 12px;
+}
+
+.daily-review-headline {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #413c5d;
+  font-weight: 600;
+}
+
+.daily-review-summary-badges {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.daily-review-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+}
+
+.daily-review-stat strong {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-review-stat span {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.daily-review-stat.is-retained {
+  background: #f3f1ff;
+  border-color: #e4defc;
+  color: #5346b8;
+}
+
+.daily-review-stat.is-improved {
+  background: #ebf9f1;
+  border-color: #ccecd9;
+  color: #1f8050;
+}
+
+.daily-review-stat.is-support {
+  background: #fff7ea;
+  border-color: #fae1b8;
+  color: #a85e0d;
+}
+
+/* 可展开今日明细 */
+.daily-review-details {
+  border-radius: 14px;
+  border: 1px solid #e7e3f6;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.daily-review-details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #574ec2;
+  cursor: pointer;
+  list-style: none;
+}
+
+.daily-review-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.daily-review-details > summary svg {
+  transition: transform 0.18s ease;
+}
+
+.daily-review-details[open] > summary svg {
+  transform: rotate(180deg);
+}
+
+.daily-review-item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #ece8f7;
+}
+
+.daily-review-item-row {
+  padding: 11px 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.daily-review-item-row + .daily-review-item-row {
+  border-top: 1px solid #f1eef9;
+}
+
+.daily-review-item-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.daily-review-item-word {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.daily-review-item-word strong {
+  font-size: 15px;
+  color: #292540;
+}
+
+.daily-review-item-meaning {
+  font-size: 12.5px;
+  color: #77738f;
+}
+
+.daily-review-item-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.daily-review-tag,
+.daily-review-outcome {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: #f2f0fa;
+  color: #5b557b;
+}
+
+.daily-review-tag.is-retried,
+.daily-review-outcome.is-improved {
+  background: #e5f7ed;
+  color: #1f7e4f;
+}
+
+.daily-review-outcome.is-retained {
+  background: #ece9fe;
+  color: #5346b8;
+}
+
+.daily-review-outcome.is-needs_support {
+  background: #fef1db;
+  color: #a85e0d;
+}
+
+.daily-review-tag.is-assignment {
+  background: #ebf5ff;
+  color: #2768a8;
+}
+
+.daily-review-item-next {
+  font-size: 12px;
+  color: #6d6886;
+}
+
+.daily-review-item-next .is-stage-hold {
+  color: #9e5f12;
+  font-weight: 600;
+}
+
+/* 无到期题状态 */
+.daily-review-empty-body {
+  margin-top: 10px;
+}
+
+.daily-review-empty-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #2e2a47;
+}
+
+.daily-review-empty-sub {
+  margin: 4px 0 0;
+  font-size: 12.5px !important;
+  color: #7b7694;
+}
+
+/* 独立短时纠错轻入口 */
+.daily-review-retries {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fffaf2;
+  border: 1px dashed #f3d7ad;
+  display: grid;
+  gap: 10px;
+}
+
+.daily-review-retries-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.daily-review-retries-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: #7d4a10;
+}
+
+.daily-review-retries-title svg {
+  color: #de7e22;
+  flex-shrink: 0;
+}
+
+.daily-review-retry-all-btn,
+.daily-review-retry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid #eed0a4;
+  background: #ffffff;
+  color: #9c5710;
+}
+
+.daily-review-retry-btn.is-ready {
+  background: var(--wc-warning);
+  border-color: var(--wc-warning);
+  color: var(--wc-on-warning);
+}
+
+.daily-review-retry-btn:hover,
+.daily-review-retry-all-btn:hover {
+  filter: brightness(0.97);
+}
+
+.daily-review-retry-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.daily-review-retry-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #f4e2c5;
+}
+
+.daily-review-retry-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.daily-review-retry-info strong {
+  font-size: 14px;
+  color: #2c2842;
+}
+
+.daily-review-retry-wait {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: #8c6a41;
+}
+
+.daily-review-retry-wait.is-ready {
+  color: #1f7e4f;
+  font-weight: 700;
+}
+
+/* 专注连刷播放器头部 */
+.daily-review-player {
+  display: grid;
+  gap: 10px;
+}
+
+/* 播放器内题目面板不再叠加 .panel/.practice 的外边距（与头部卡片间距只由 grid gap 决定） */
+.daily-review-player .practice {
+  margin: 0;
+}
+
+.daily-review-player-head {
+  margin: 4px 0 0;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+.daily-review-player-meta {
+  flex: 1 1 320px;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.daily-review-player-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.daily-review-player-title-row h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #292540;
+}
+
+.daily-review-context-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #f2f0ff;
+  border: 1px solid #e1dbfb;
+  color: #5447be;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.daily-review-player-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.daily-review-player-progress small {
+  font-size: 12px;
+  font-weight: 700;
+  color: #676282;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-review-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .daily-review-card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .daily-review-summary-badges {
+    grid-template-columns: 1fr;
+  }
+  .daily-review-player-head {
+    padding: 14px 16px;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+  .daily-review-player-meta {
+    flex: 1 1 auto;
+  }
+  .daily-review-back-btn {
+    align-self: flex-start;
+    padding: 8px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,12 @@
+# 模板：--domains 203.0.113.10 为文档保留 IP 占位，部署前替换为真实公网 IP。
+[Unit]
+Description=Check and renew the Wordy public IP certificate
+After=network-online.target wordy-acme.service
+Wants=network-online.target
+Requires=wordy-acme.service
+
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/opt/wordy/tools/lego run --accept-tos --domains 203.0.113.10 --profile shortlived --path /var/lib/wordy-acme --http --http.webroot /etc/nginx/html/h5 --no-random-sleep --deploy-hook "/usr/bin/systemctl try-reload-or-restart wordy-proxy.service"
+TimeoutStartSec=15min

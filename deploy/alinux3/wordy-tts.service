@@ -1,0 +1,25 @@
+[Unit]
+Description=Wordy local Go Kokoro speech engine
+After=local-fs.target
+
+[Service]
+Type=simple
+User=wordy
+Group=wordy
+WorkingDirectory=/opt/wordy/current
+Environment=LD_LIBRARY_PATH=/opt/wordy/current/bin/lib
+ExecStart=/opt/wordy/current/bin/wordy-tts --addr 127.0.0.1:8861 --models /var/lib/wordy/models/kokoro-multi-lang-v1_0
+Restart=on-failure
+RestartSec=10s
+TimeoutStopSec=15s
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+MemoryAccounting=true
+MemoryLimit=1200M
+CPUQuota=160%
+
+[Install]
+WantedBy=multi-user.target

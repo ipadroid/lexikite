@@ -1,0 +1,17 @@
+[Unit]
+Description=Wordy HTTPS reverse proxy
+After=network-online.target wordy.service
+Wants=network-online.target wordy.service
+
+[Service]
+Type=simple
+ExecStartPre=-/usr/bin/podman rm -f wordy-proxy
+# Use the same known image present on the server, in a separate container.
+ExecStart=/usr/bin/podman run --rm --pull=never --name wordy-proxy --network host --memory 64m --volume /etc/wordy/nginx.conf:/etc/nginx/nginx.conf:ro --volume /var/lib/wordy-acme/certificates:/etc/wordy-certificates:ro --entrypoint /usr/sbin/nginx 4e1b6bae1e48cdbde8e6ec3e6ee42d86ad4780156e75790465bf6fb16c551c27 -g "daemon off;"
+ExecReload=/usr/bin/podman exec wordy-proxy nginx -s reload
+ExecStop=/usr/bin/podman stop --time 8 wordy-proxy
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

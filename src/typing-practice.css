@@ -1,0 +1,50 @@
+.practice-options { align-items: center; }
+.practice-key-sound {
+  display: inline-flex;
+  margin-inline-start: auto;
+  align-items: center;
+  gap: 8px;
+  color: #605c78;
+  font-size: 13px;
+}
+.typing-progress-note { display: block; margin-bottom: 16px; color: #696480; }
+.typing-target { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 12px; }
+.typing-target h2 { margin-block: 8px; overflow-wrap: anywhere; }
+.typing-ipa { color: #605c78; font-size: 14px; overflow-wrap: anywhere; }
+.typing-practice form { max-width: 380px; margin-inline: auto; }
+.typing-practice form > label { display: block; margin-bottom: 7px; color: #605c78; font-size: 13px; }
+.typing-practice input {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid #ddd9ee;
+  border-radius: 12px;
+  color: #30294c;
+  text-align: center;
+  font-size: 20px;
+}
+.typing-practice input[aria-invalid="true"] { border-color: #bb4461; }
+.typing-letters {
+  min-height: 32px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, monospace;
+  font-size: 21px;
+  letter-spacing: 0.06em;
+}
+.typing-match, .typing-feedback.is-complete { color: #216646; }
+.typing-error, .typing-feedback.is-error { color: #a32e4b; }
+.typing-error { text-decoration: underline 2px; text-underline-offset: 4px; }
+.typing-practice .typing-feedback { min-height: 24px; margin: 2px 0 14px; }
+.typing-letters-error { animation: typing-shake 180ms ease-out; }
+@keyframes typing-shake {
+  30% { transform: translateX(-4px); }
+  65% { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typing-letters-error { animation: none; }
+}
+@media (max-width: 600px) {
+  .practice-key-sound { margin-inline-start: 0; }
+  .typing-practice form > button { min-height: 44px; }
+}

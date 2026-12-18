@@ -1,0 +1,46 @@
+.captcha-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  margin: 18px 0;
+}
+.auth-form .captcha-field label { margin: 0; }
+.captcha-image-button {
+  width: 144px;
+  min-height: 46px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #f4f1ff;
+}
+.captcha-image-button img { display: block; width: 100%; height: auto; }
+.mail-settings { border-top: 1px solid #ececf4; margin: 20px 0; padding-top: 20px; }
+.mail-settings fieldset { min-width: 0; border: 1px solid #e3e2ef; border-radius: 12px; padding: 12px 16px 16px; }
+.mail-settings legend { font-size: 13px; color: #605c78; padding: 0 6px; }
+.mail-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.mail-fields select { display: block; width: 100%; margin-top: 8px; min-height: 42px; }
+.mail-test { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+.mail-settings .mail-test label { flex: 1 1 200px; min-width: 0; margin: 0; }
+.mail-test button { min-height: 44px; }
+.auth-field-hint { display: block; margin-top: 6px; font-size: 11px; line-height: 1.5; color: #8c82a3; font-weight: 400; }
+.auth-field-error { display: block; margin-top: 6px; font-size: 12px; line-height: 1.5; color: #d1435b; font-weight: 500; }
+.card-form input.is-invalid { border-color: #e0536b; background: #fff9fa; }
+.card-form input.is-invalid:focus-visible { outline-color: #f4a3b1; }
+.captcha-field-wrap { margin: 18px 0; }
+.captcha-field-wrap .captcha-field { margin: 0; }
+.auth-login-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 16px; }
+.auth-form .auth-remember { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: #645c7d; cursor: pointer; }
+.auth-link-button { border: 0; background: transparent; padding: 4px 6px; font-size: 13px; color: #7166e8; border-radius: 6px; }
+.auth-link-button:hover:not(:disabled) { background: #f2efff; }
+.auth-reset-send-row { margin: -6px 0 16px; }
+.auth-reset-send-row button { width: 100%; background: #f6f4ff; border-color: #d9d3f3; color: #5f52b8; font-weight: 600; }
+.auth-info { background: #eef9f0; color: #2f6f48; border: 1px solid #cfe9d7; padding: 12px 14px; border-radius: 12px; font-size: 13px; line-height: 1.6; margin: 0 0 14px; }
+.account-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0 12px; font-size: 13px; color: #6c6480; }
+.account-actions { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+@media (max-width: 500px) {
+  .captcha-field { gap: 8px; }
+  .captcha-image-button { width: 116px; }
+  .mail-fields { grid-template-columns: minmax(0, 1fr); }
+}

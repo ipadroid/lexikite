@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 512 512" fill="none">
+  <title>LexiKite Icon</title>
+  <defs>
+    <linearGradient id="lk-orange-top" x1="15%" y1="10%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#FFA654"/>
+      <stop offset="100%" stop-color="#FD742A"/>
+    </linearGradient>
+    <linearGradient id="lk-orange-bot" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FA631D"/>
+      <stop offset="100%" stop-color="#E64A0F"/>
+    </linearGradient>
+    <linearGradient id="lk-yellow-top" x1="15%" y1="10%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#FFE14A"/>
+      <stop offset="100%" stop-color="#FBB812"/>
+    </linearGradient>
+    <linearGradient id="lk-yellow-bot" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#F9AB08"/>
+      <stop offset="100%" stop-color="#E88B00"/>
+    </linearGradient>
+    <linearGradient id="lk-page-back-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7EBD3"/>
+      <stop offset="100%" stop-color="#DFCCA9"/>
+    </linearGradient>
+    <linearGradient id="lk-page-back-r" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F7EBD3"/>
+      <stop offset="100%" stop-color="#DFCCA9"/>
+    </linearGradient>
+    <linearGradient id="lk-page-front-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="70%" stop-color="#F8EEDB"/>
+      <stop offset="100%" stop-color="#E6D5B8"/>
+    </linearGradient>
+    <linearGradient id="lk-page-front-r" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="70%" stop-color="#F8EEDB"/>
+      <stop offset="100%" stop-color="#E6D5B8"/>
+    </linearGradient>
+    <linearGradient id="lk-teal-wave-top" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#58C9BA"/>
+      <stop offset="100%" stop-color="#1EA397"/>
+    </linearGradient>
+    <linearGradient id="lk-teal-wave-mid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0D8C83"/>
+      <stop offset="100%" stop-color="#056461"/>
+    </linearGradient>
+    <linearGradient id="lk-teal-base-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09A295"/>
+      <stop offset="100%" stop-color="#047B73"/>
+    </linearGradient>
+    <linearGradient id="lk-teal-base-r" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06837A"/>
+      <stop offset="100%" stop-color="#035F5B"/>
+    </linearGradient>
+    <linearGradient id="lk-tail-grad" x1="0%" y1="0%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#047771"/>
+      <stop offset="45%" stop-color="#22ADA2"/>
+      <stop offset="100%" stop-color="#058682"/>
+    </linearGradient>
+    <linearGradient id="lk-ribbon-y" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD43B"/>
+      <stop offset="100%" stop-color="#F4A208"/>
+    </linearGradient>
+    <linearGradient id="lk-ribbon-o" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9642"/>
+      <stop offset="100%" stop-color="#F25B18"/>
+    </linearGradient>
+    <clipPath id="lk-kite-clip">
+      <path d="M 240,30 Q 246,23 252,30 L 432,205 Q 440,213 433,221 L 252,421 Q 246,428 240,421 L 59,221 Q 52,213 60,205 Z"/>
+    </clipPath>
+    </defs>
+  
+  <g>
+    
+    
+    <g id="lk-tail">
+      <!-- Yellow ribbon bow behind tail -->
+      <path d="M 332,448 L 321,402 Q 344,395 371,403 L 353,442 Z" fill="url(#lk-ribbon-y)"/>
+      <path d="M 332,448 L 338,400 Q 350,398 358,400 L 347,444 Z" fill="#000000" opacity="0.06"/>
+      <!-- Curved teal tail -->
+      <path d="M 240,420 C 239,468 292,482 338,460 C 366,446 388,438 408,442 C 390,428 364,434 334,448 C 294,466 256,456 251,420 Z" fill="url(#lk-tail-grad)"/>
+      <path d="M 248,422 C 255,455 292,464 334,447 C 362,435 384,430 402,438" fill="none" stroke="#7AE0D4" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+      <!-- Orange forked ribbon end -->
+      <path d="M 388,434 C 412,422 440,428 462,446 L 440,458 L 446,481 C 424,472 405,459 388,445 Z" fill="url(#lk-ribbon-o)"/>
+      <path d="M 388,434 C 408,434 428,442 440,458 L 446,481 C 424,472 405,459 388,445 Z" fill="#C43B06" opacity="0.22"/>
+    </g>
+    
+    <g clip-path="url(#lk-kite-clip)">
+      <!-- Base upper left (orange) & upper right (yellow) aligned on x=246 -->
+      <rect x="40" y="20" width="206" height="330" fill="url(#lk-orange-bot)"/>
+      <rect x="246" y="20" width="210" height="330" fill="url(#lk-yellow-bot)"/>
+
+      <!-- 3D Curved Upper Ridge Facet -->
+      <path d="M 40,20 L 246,20 L 246,144 Q 145,146 52,214 Z" fill="url(#lk-orange-top)"/>
+      <path d="M 246,20 L 460,20 L 440,214 Q 347,146 246,144 Z" fill="url(#lk-yellow-top)"/>
+      <path d="M 56,212 Q 148,144 246,144 Q 344,144 436,212" fill="none" stroke="#FFF4D6" stroke-width="2.8" opacity="0.45"/>
+
+      <!-- Center vertical spine 3D bevel (upper half, aligned at x=246) -->
+      <path d="M 246,24 L 240,320 L 246,320 Z" fill="#C83E0A" opacity="0.20"/>
+      <path d="M 246,24 L 252,320 L 246,320 Z" fill="#FFF7CC" opacity="0.30"/>
+
+      <!-- Soft curved drop shadow directly following back pages (no boxy edges!) -->
+      <path d="M 246,332 C 218,268 164,224 106,212 L 114,254 C 168,256 216,288 246,342 Z" fill="#7A2200" opacity="0.16"/>
+      <path d="M 246,332 C 274,268 328,224 386,212 L 378,254 C 324,256 276,288 246,342 Z" fill="#7A2200" opacity="0.14"/>
+
+      <!-- Back Layer of Cream Book Pages -->
+      <path d="M 246,322 C 220,262 164,216 108,204 L 120,244 C 172,248 218,278 246,332 Z" fill="url(#lk-page-back-l)"/>
+      <path d="M 246,322 C 272,262 328,216 384,204 L 372,244 C 320,248 274,278 246,332 Z" fill="url(#lk-page-back-r)"/>
+
+      <!-- Front Layer of Cream Book Pages -->
+      <path d="M 246,334 C 216,272 158,244 94,248 L 106,274 C 162,268 214,292 246,348 Z" fill="url(#lk-page-front-l)"/>
+      <path d="M 246,334 C 276,272 334,244 398,248 L 386,274 C 330,268 278,292 246,348 Z" fill="url(#lk-page-front-r)"/>
+      <path d="M 96,248 C 158,244 216,272 246,334 C 276,272 334,244 396,248" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.8"/>
+
+      <!-- Lower Teal Section: Base Diamond Left & Right Facets (aligned cleanly at x=246) -->
+      <path d="M 80,264 L 246,346 L 246,432 L 45,264 Z" fill="url(#lk-teal-base-l)"/>
+      <path d="M 412,264 L 246,346 L 246,432 L 445,264 Z" fill="url(#lk-teal-base-r)"/>
+
+      <!-- 3D Teal Wave 1 -->
+      <path d="M 80,268 C 144,258 210,284 246,346 C 282,284 348,258 412,268 L 396,306 C 338,290 280,308 246,362 C 212,308 154,290 96,306 Z" fill="url(#lk-teal-wave-top)"/>
+
+      <!-- 3D Teal Wave 2 -->
+      <path d="M 94,298 C 154,286 212,306 246,358 C 280,306 338,286 398,298 L 378,334 C 328,314 276,328 246,372 C 216,328 164,314 114,334 Z" fill="url(#lk-teal-wave-mid)"/>
+
+      <!-- Soft highlight ridge on teal wave -->
+      <path d="M 86,269 C 148,260 210,286 246,346 C 282,286 344,260 406,269" fill="none" stroke="#9EEAE0" stroke-width="2" opacity="0.6"/>
+
+      <!-- Center vertical spine 3D crease (lower teal half, seamlessly aligned at x=246) -->
+      <path d="M 246,346 L 246,426 L 241,422 L 243,348 Z" fill="#6BE0D2" opacity="0.22"/>
+      <path d="M 246,346 L 246,426 L 251,422 L 249,348 Z" fill="#024240" opacity="0.24"/>
+    </g>
+    
+  </g>
+</svg>

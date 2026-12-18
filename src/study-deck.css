@@ -1,0 +1,493 @@
+.study-column {
+  container: study-column / inline-size;
+  min-width: 0;
+}
+.study-layout { grid-template-columns: minmax(0, 1fr); max-width: 1100px; margin-inline: auto; }
+@media (max-width: 1100px) {
+  .study-layout { max-width: 800px; }
+}
+.study-heading {
+  height: auto;
+  min-height: 42px;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+}
+.study-practice-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: transparent;
+  color: #796dd1;
+  margin-left: auto;
+  padding: 9px 0 9px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.study-practice-link:hover { color: #5142b2; }
+.practice-key-sound { display: inline-flex; align-items: center; gap: 8px; }
+.study-shortcuts { color: #605c78; font-size: 14px; line-height: 1.8; white-space: nowrap; }
+.speed-switch.study-translation-switch { display: inline-flex; align-items: center; gap: 6px; width: auto; min-height: 44px; padding: 8px 10px; flex-shrink: 0; color: #605c78; cursor: pointer; }
+.study-shortcuts kbd {
+  font: inherit;
+  padding: 2px 5px;
+  border: 1px solid #e4e2ef;
+  border-radius: 4px;
+  background: white;
+}
+.study-definition-title { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; }
+.study-definition-title .study-definition-word { min-width: 0; }
+/* 紧凑范围条（学生学习启动面）与闪卡顶栏：配色走主题变量。 */
+.study-scope-bar { margin-bottom: 12px; }
+.study-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  min-height: 52px;
+  margin-bottom: 10px;
+  /* 左右不留内边距：选单元胶囊左边缘与卡片左边缘对齐（同一列宽）。 */
+  padding: 6px 0;
+}
+.study-topbar h2 { margin: 0; font-size: 17px; }
+.study-topbar-right { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 8px 12px; margin-left: auto; }
+/* 开关与计数胶囊再小一号（仅顶栏作用域）：窄屏在顶栏内自动换行到下一行。 */
+.study-topbar-right .speed-switch { min-height: 36px; padding: 4px 6px; font-size: 12px; }
+.study-topbar-right .speed-switch-track { width: 36px; height: 20px; }
+.study-topbar-right .speed-switch-thumb { width: 14px; height: 14px; }
+.study-topbar-right .speed-switch[aria-checked=true] .speed-switch-thumb { transform: translateX(16px); }
+.study-topbar-right .study-topbar-counter { font-size: 12px; padding: 4px 10px; }
+.study-topbar-counter {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--wc-surface-3);
+  color: var(--wc-text-2);
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.study-face-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  flex-shrink: 0;
+}
+.study-face-top .study-practice-link { margin-left: auto; color: var(--wc-text-accent); }
+.study-face-top .study-practice-link:hover { color: var(--wc-accent-hover); }
+.study-later-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--wc-warning-soft);
+  border: 1px solid var(--wc-border-warning);
+  color: var(--wc-text-warning);
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.study-mastery-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  margin-top: 10px;
+  flex-shrink: 0;
+}
+.study-mastery-row button {
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: var(--wc-radius-button);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.study-later-btn {
+  border: 1px solid var(--wc-border-2);
+  background: var(--wc-surface);
+  color: var(--wc-text-2);
+}
+.study-later-btn:hover { background: var(--wc-hover); }
+.study-known-btn {
+  border: 1px solid var(--wc-accent);
+  background: var(--wc-accent-soft);
+  color: var(--wc-text-accent);
+}
+.study-known-btn:hover { background: var(--wc-hover); }
+.study-mastery-row button:focus-visible { outline: 2px solid var(--wc-ring); outline-offset: 2px; }
+.study-shortcuts-hint {
+  margin: 10px 0 0;
+  text-align: center;
+  color: var(--wc-text-3);
+  font-size: 12px;
+}
+.study-deck {
+  position: relative;
+  display: grid;
+  /* 卡片占满整列（左边缘与顶栏选单元胶囊对齐）。箭头：窄容器在卡片下方成排（见下方默认规则），
+     宽容器（≥700px）才用外侧浮钮（见 @container 块）。 */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 12px;
+  align-items: center;
+}
+.study-counter {
+  grid-column: 1;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6px;
+  color: #a6a1b7;
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+}
+.study-counter b { color: #7063d2; font-size: 17px; }
+.study-column .study-card {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  /* 卡片高度下限随视口放宽，但总高度由正面内容撑开：长句子换行时卡片长高，不内部滚动裁切。 */
+  min-height: clamp(340px, calc(100svh - 400px), 520px);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 22px;
+  box-shadow: 0 12px 38px #36345208;
+}
+.study-face {
+  /* 相对布局撑起卡片高度（内容高时卡片长高）；释义面板仍绝对覆盖，揭示动画不变。 */
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 24px 16px;
+  transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
+  transition: transform .38s cubic-bezier(.22,.7,.25,1), opacity .3s ease, width .38s cubic-bezier(.22,.7,.25,1), visibility 0s;
+}
+.study-face .word-tag { flex-shrink: 0; padding: 6px 12px; }
+.study-face-body {
+  width: 100%;
+  flex: 1;
+  /* 不设 min-height:0、不用内部滚动：内容超高时由卡片长高承载，全部换行完整显示。 */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  justify-content: safe center;
+  align-items: center;
+}
+.study-face-body > * { flex-shrink: 0; max-width: 100%; }
+.study-face .big-emoji { font-size: 72px; margin: 8px 0 14px; line-height: 1.2; }
+.study-card .study-face h2 { font-size: 32px; line-height: 1.3; margin: 0 0 10px; }
+.study-ipa { font-size: 13px; line-height: 1.5; min-width: 0; overflow-wrap: anywhere; }
+.study-face .audio-control { margin: 8px 0; }
+.study-word-row { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; }
+.study-word-row h2 { min-width: 0; }
+.study-card .study-word-row h2 { margin: 0; }
+.study-meaning { margin: 8px 0 0; line-height: 1.5; overflow-wrap: anywhere; }
+.study-reveal-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #f7f5ff;
+  border-color: transparent;
+  color: #8172ba;
+  min-height: 42px;
+  font-size: 12px;
+  flex-shrink: 0;
+  margin-top: 8px;
+}
+.study-reveal-toggle:hover { background: #efebfc; color: #6857a6; }
+.study-selection-hint { flex-shrink: 0; color: #aaa1b9; font-size: 10px; margin-top: 8px; }
+.study-definition {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #faf8ff;
+  border-left: 1px solid #eee9f8;
+  text-align: left;
+  transform: translateX(100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform .38s cubic-bezier(.22,.7,.25,1), opacity .3s ease, visibility 0s .38s;
+}
+.study-definition-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: 10px;
+  min-height: 62px;
+  padding: 10px 14px 8px 24px;
+  color: #a497bf;
+  font-size: 11px;
+  font-weight: 700;
+}
+.study-definition-close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: #f0ebfa;
+  color: #9383b4;
+  padding: 0;
+  border-radius: 50%;
+}
+.study-definition-close:hover { background: #e9e2f7; color: #6b58a0; }
+.study-definition-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  padding: 8px 24px 26px;
+  overflow-wrap: anywhere;
+}
+.study-definition-word { color: #a49ab7; font-size: 13px; line-height: 1.6; margin: 0 0 9px; }
+.study-definition h3 { font-size: 24px; line-height: 1.45; color: #4c416a; margin: 0 0 24px; white-space: pre-line; }
+.study-example { border-top: 1px solid #e9e1f4; padding-top: 17px; }
+.study-example-label { font-size: 10px; letter-spacing: 2px; color: #ad9bc8; }
+.study-example-english { color: #655779; font-size: 16px; line-height: 1.75; margin: 10px 0; }
+.study-example-translation { color: #a197af; font-size: 13px; line-height: 1.8; margin: 8px 0 14px; }
+.study-definition .audio-control { align-items: flex-start; margin: 14px 0 0; }
+.study-definition .audio-buttons { justify-content: flex-start; }
+.lookup-heading { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.study-definition .lookup-title { font-size: 23px; line-height: 1.4; margin: 0; overflow-wrap: anywhere; min-width: 0; }
+.lookup-heading > .lookup-ipa { margin: 0; min-width: 0; }
+.lookup-heading > .audio-control.audio-control-inline { margin-left: auto; }
+.lookup-heading > b { min-width: 0; overflow-wrap: anywhere; }
+.lookup-content section { border-top: 1px solid #e9e1f4; margin-top: 16px; padding-top: 12px; }
+.lookup-content h4 { font-size: 12px; color: #9b8fb0; margin: 0 0 9px; }
+.lookup-content .lookup-ipa { color: #7666c7; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
+.lookup-content .lookup-meaning { white-space: pre-line; font-size: 16px; line-height: 1.7; margin: 10px 0 0; }
+.lookup-content .lookup-status { font-size: 11px; color: #9a92ac; margin: 12px 0; }
+.lookup-status:empty { display: none; }
+.lookup-entry { border-bottom: 1px solid #eee7f5; padding: 12px 0; }
+.lookup-entry p { font-size: 12px; white-space: pre-line; }
+.lookup-entry b { font-size: 15px; }
+.study-reveal.is-revealed .study-face {
+  transform: translateX(-100%);
+  opacity: 0;
+  visibility: hidden;
+  transition-delay: 0s, 0s, 0s, .38s;
+}
+.study-reveal.is-revealed .study-definition {
+  transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+/* 窄容器默认：上一张/下一张贴卡片内侧边缘垂直居中，不再负偏移溢出；内容区在下方用内边距避让箭头。 */
+.study-next-wrap { position: absolute; grid-row: 1; grid-column: 1; left: auto; right: 10px; top: var(--study-arrow-y, calc(50% - 34px)); transform: translateY(-50%); z-index: 3; }
+.study-prev-wrap { position: absolute; grid-row: 1; grid-column: 1; right: auto; left: 10px; top: var(--study-arrow-y, calc(50% - 34px)); transform: translateY(-50%); z-index: 3; }
+.study-prev-btn.study-next:hover { transform: translateX(-2px); }
+.study-prev-tip { left: 50%; }
+.study-next {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: #9b90b9;
+  border-color: #e6e0f2;
+  border-radius: 50%;
+  box-shadow: 0 5px 15px #55427908;
+  transition: transform .15s, background .15s, color .15s;
+}
+.study-next:hover { background: #f0edff; color: #7360ce; transform: translateX(2px); }
+.study-next:active { transform: scale(.94); }
+.study-next-tip {
+  /* 窄容器下箭头改为下方成排，悬浮提示无依附位置，直接隐藏（宽容器再恢复）。 */
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 9px);
+  transform: translate(-50%, -3px);
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: #55496d;
+  color: white;
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity .15s, transform .15s, visibility .15s;
+}
+.study-next-wrap:hover .study-next-tip,
+.study-next-wrap:focus-within .study-next-tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+/* 宽视口且宽容器：箭头回到卡片外侧浮钮（完全落在卡片之外，不遮挡内容）。
+   视口不足 1400px（如窗口缩窄、DevTools 挤压）回内侧贴卡，避免外侧箭头溢出视口被裁。 */
+@media (min-width: 1400px) {
+@container study-column (min-width: 700px) {
+  /* 上一张元素同时带 next-wrap 类，须把对侧显式重置为 auto，否则左右约束冲突被解析到右侧。 */
+  .study-next-wrap { position: absolute; grid-row: 1; left: auto; right: -52px; top: var(--study-arrow-y, calc(50% - 34px)); transform: translateY(-50%); z-index: 2; margin-left: 0; }
+  .study-prev-wrap { position: absolute; grid-row: 1; right: auto; left: -52px; top: var(--study-arrow-y, calc(50% - 34px)); transform: translateY(-50%); z-index: 2; margin: 0; }
+  .study-next-tip { display: block; }
+}
+}
+
+@container study-column (min-width: 620px) {
+  .study-reveal.is-revealed .study-face {
+    width: 50%;
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+    padding-inline: 18px;
+  }
+  .study-reveal .study-definition { width: 50%; }
+  .study-reveal .study-definition-word { display: none; }
+  .study-reveal.is-revealed .study-face h2 { font-size: 26px; }
+  .study-reveal.is-revealed .study-face .big-emoji { font-size: 60px; }
+}
+@media (min-width: 601px) and (max-height: 800px) {
+  .study-face .big-emoji { font-size: 58px; margin: 6px 0 10px; }
+  .study-definition-header { min-height: 54px; padding-top: 6px; padding-bottom: 4px; }
+  .study-definition-body { padding-top: 4px; padding-bottom: 8px; }
+  .study-definition h3 { font-size: 22px; margin-bottom: 12px; }
+  .study-example { padding-top: 12px; }
+  .study-example-english { font-size: 15px; line-height: 1.6; margin: 8px 0; }
+  .study-example-translation { font-size: 12px; line-height: 1.6; margin: 8px 0; }
+  .study-definition .audio-control { margin-top: 10px; }
+}
+
+@media (max-width: 600px) {
+  .study-content { padding-top: 18px; }
+  .study-content .scope-bar { padding: 12px; gap: 8px; margin-bottom: 14px; }
+  .study-content .scope-bar label { display: flex; align-items: center; gap: 8px; width: 100%; font-size: 12px; white-space: nowrap; }
+  .study-content .scope-bar select { min-width: 0; max-width: none; flex: 1; margin-left: 0; font-size: 11px; }
+  .study-content .scope-description { display: none; }
+  .study-heading { min-height: 40px; gap: 5px; }
+  .study-heading h2 { font-size: 16px; }
+  .study-shortcuts { font-size: 13px; }
+  .study-practice-link { font-size: 10px; gap: 4px; padding-left: 4px; min-height: 44px; }
+  .study-deck { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .study-column .study-card { grid-column: 1; grid-row: 1; min-height: clamp(320px, calc(100svh - 380px), 500px); border-radius: 19px; }
+  .study-prev-btn { width: 44px; height: 44px; background: var(--wc-surface); box-shadow: 0 4px 16px var(--wc-shadow-1); }
+  .study-face { padding: 18px 18px 16px; }
+  .study-card .study-face h2 { font-size: 27px; }
+  .study-face .big-emoji { font-size: 64px; margin-bottom: 14px; }
+  .study-face .audio-buttons button { padding-inline: 10px; font-size: 12px; min-height: 44px; }
+  .study-reveal-toggle { min-height: 44px; font-size: 11px; }
+  .study-definition-header { padding-left: 20px; }
+  .study-definition-close { width: 44px; height: 44px; }
+  .study-definition-body { padding: 4px 34px 16px 20px; }
+  .study-definition h3 { font-size: 23px; margin-bottom: 12px; }
+  .study-example { padding-top: 12px; }
+  .study-example-english { font-size: 15px; line-height: 1.6; margin: 8px 0; }
+  .study-example-translation { font-size: 12px; line-height: 1.6; margin: 6px 0 8px; }
+  .study-definition .audio-control { margin-top: 8px; }
+  .study-definition .audio-buttons button { font-size: 12px; min-height: 44px; padding-inline: 10px; }
+  .study-next { width: 44px; height: 44px; background: #fff; box-shadow: 0 4px 16px #68548b14; }
+}
+@media (pointer: coarse) {
+  .study-shortcuts, .study-shortcuts-hint { display: none; }
+}
+@media (max-height: 600px) and (max-width: 800px) {
+  .study-column .study-card { min-height: 300px; }
+}
+@media (max-height: 850px) and (min-width: 601px) {
+  .study-face { padding-block: 16px 12px; }
+  .study-face .big-emoji { font-size: 48px; margin: 6px 0 10px; }
+}
+@media (max-height: 740px) and (max-width: 600px) {
+  .study-column .study-card { min-height: 300px; }
+  .study-face { padding: 12px; }
+  .study-face .big-emoji { font-size: 44px; margin: 6px 0 8px; }
+  .study-selection-hint { display: none; }
+}
+@media (max-width: 600px) {
+  .practice-content { padding-top: 18px; }
+  .practice-content .toolbar { gap: 6px; }
+  .practice-content .toolbar button { min-height: 44px; font-size: 12px; padding: 8px 9px; }
+  .practice-content .toolbar select { min-height: 44px; font-size: 12px; }
+  .practice-content .practice { margin-top: 16px; padding: 18px; }
+  .practice-content .practice > .big-emoji { font-size: 38px; margin: 8px 0; }
+  .practice-content .practice > h2 { font-size: 20px; margin: 10px 0; }
+  .practice-content .practice > p { margin: 10px 0; }
+}
+/* 窄容器：单词行与释义内容加左右内边距，让出内侧箭头（10px 边距 + 44px 宽）的位置不被遮挡。 */
+@container study-column (max-width: 699px) {
+  .study-face-body { padding-inline: 48px; }
+  .study-definition-body { padding-inline: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .study-face, .study-definition, .study-next, .study-next-tip, .study-prev-tip { transition: none !important; }
+}
+
+.audio-control.audio-control-inline {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  margin: 0;
+  gap: 0;
+}
+.audio-control-inline .audio-buttons { flex-wrap: nowrap; }
+.audio-control-inline .play-button { min-height: 40px; padding: 8px 11px; white-space: nowrap; }
+.audio-control-icon .play-button { width: 40px; min-height: 40px; padding: 0; border-radius: 50%; }
+.audio-control-inline .audio-inline-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.audio-control-inline .audio-inline-status.audio-friendly-status {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+}
+.audio-control-inline.has-error .play-button { color: #ac514a; border-color: #e9b8b2; }
+.audio-control-inline.has-error .audio-inline-status {
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 3;
+  width: max-content;
+  max-width: min(220px, 55vw);
+  height: auto;
+  padding: 7px 10px;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  background: #fff0ec;
+  color: #a34f48;
+  border-radius: 8px;
+  box-shadow: 0 3px 12px #66433912;
+}
+@media (max-width: 600px) {
+  .study-word-row { gap: 8px; }
+  .lookup-heading { gap: 8px; }
+  .study-definition .lookup-title { font-size: 21px; }
+  .lookup-heading > .lookup-ipa { font-size: 13px; }
+  .audio-control-inline .play-button { min-height: 44px; }
+  .audio-control-icon .play-button { width: 44px; padding: 0; }
+}
+
+.study-face .study-face-sentence .big-emoji { font-size: 40px; margin: 4px 0 8px; }

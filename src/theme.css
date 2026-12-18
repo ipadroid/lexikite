@@ -1,0 +1,618 @@
+/* 界面主题：语义令牌定义、主题选择器与主题装饰。
+   经典主题沿用原始样式表，其余主题通过 src/theme-overrides.css 使用下列令牌重新着色。 */
+
+:root {
+  /* 经典主题基准色，仅作为令牌默认值与预览参考。 */
+  --wc-bg: #f6f7fb;
+  --wc-surface: #ffffff;
+  --wc-surface-2: #f9faff;
+  --wc-surface-3: #f5f5fa;
+  --wc-surface-4: #efedff;
+  --wc-inverse: #333448;
+  --wc-accent: #7166e8;
+  --wc-accent-hover: #6259d5;
+  --wc-accent-soft: #f2f0ff;
+  --wc-accent-alt: #f4a34a;
+  --wc-accent-alt-soft: #fff4e2;
+  --wc-on-accent: #ffffff;
+  --wc-on-warning: #482e0a;
+  --wc-on-danger: #ffffff;
+  --wc-on-success: #ffffff;
+  --wc-on-info: #ffffff;
+  --wc-text: #282b38;
+  --wc-text-2: #5e5076;
+  --wc-text-3: #8d91a2;
+  --wc-text-4: #b7b9c4;
+  --wc-text-accent: #6258c6;
+  --wc-text-accent-soft: #8172ba;
+  --wc-text-inverse: #ffffff;
+  --wc-text-success: #1f7e4f;
+  --wc-text-warning: #a85e0d;
+  --wc-text-danger: #c23b3b;
+  --wc-text-info: #2568a8;
+  --wc-border: #ececf4;
+  --wc-border-2: #e4e2ef;
+  --wc-border-accent: #ddd9ee;
+  --wc-border-success: #d3edda;
+  --wc-border-warning: #ffe8c1;
+  --wc-border-danger: #f4cfd6;
+  --wc-border-info: #d3e7fc;
+  --wc-success: #3ca370;
+  --wc-success-soft: #eef9f0;
+  --wc-warning: #f59e0b;
+  --wc-warning-soft: #fff7e9;
+  --wc-danger: #c23b3b;
+  --wc-danger-soft: #ffecec;
+  --wc-info: #2568a8;
+  --wc-info-soft: #ebf5ff;
+  --wc-ring: #b7afff;
+  --wc-shadow-1: rgba(48, 55, 90, 0.06);
+  --wc-shadow-2: rgba(48, 55, 90, 0.12);
+  --wc-shadow-3: rgba(48, 55, 90, 0.22);
+  --wc-shadow-4: rgba(34, 27, 68, 0.4);
+  --wc-shadow-accent: rgba(113, 102, 232, 0.22);
+  --wc-hover: #f8f7ff;
+  /* 语义别名（R14）：只引用上列既有令牌，不另造颜色；五套主题覆盖基础令牌时别名自动跟随。 */
+  --wc-primary: var(--wc-accent);
+  --wc-muted: var(--wc-text-2);
+  --wc-page-bg: var(--wc-bg);
+  /* 尺寸令牌：4/8/12/16/24/32 间距、卡片/按钮圆角与触控高度。 */
+  --wc-space-1: 4px;
+  --wc-space-2: 8px;
+  --wc-space-3: 12px;
+  --wc-space-4: 16px;
+  --wc-space-6: 24px;
+  --wc-space-8: 32px;
+  --wc-radius-card: 16px;
+  --wc-radius-button: 12px;
+  --wc-touch: 44px;
+  --wc-action-height: 48px;
+}
+
+/* 深夜：深蓝灰背景、分层深色表面、浅色文字与淡紫强调。 */
+:root[data-theme="night"] {
+  --wc-bg: #121527;
+  --wc-surface: #1c2135;
+  --wc-surface-2: #171b2c;
+  --wc-surface-3: #242a41;
+  --wc-surface-4: #2b3250;
+  --wc-inverse: #0b0e1a;
+  --wc-accent: #6f5ce7;
+  --wc-accent-hover: #7f6df0;
+  --wc-accent-soft: #262a4d;
+  --wc-accent-alt: #f0b45f;
+  --wc-accent-alt-soft: #2c2619;
+  --wc-on-accent: #ffffff;
+  --wc-on-warning: #2e1f05;
+  --wc-on-danger: #ffffff;
+  --wc-on-success: #ffffff;
+  --wc-on-info: #ffffff;
+  --wc-text: #eceefa;
+  --wc-text-2: #b7bed6;
+  --wc-text-3: #8d95b2;
+  --wc-text-4: #6b7392;
+  --wc-text-accent: #b3a6fb;
+  --wc-text-accent-soft: #8f83d8;
+  --wc-text-inverse: #f4f5ff;
+  --wc-text-success: #6cd39a;
+  --wc-text-warning: #f0bd72;
+  --wc-text-danger: #f0918c;
+  --wc-text-info: #82b6ee;
+  --wc-border: #2c334e;
+  --wc-border-2: #3a4260;
+  --wc-border-accent: #3d3a63;
+  --wc-border-success: #2c5a41;
+  --wc-border-warning: #5d4620;
+  --wc-border-danger: #5f2d31;
+  --wc-border-info: #2c4a6b;
+  --wc-success: #3ca370;
+  --wc-success-soft: #16301f;
+  --wc-warning: #d99a3f;
+  --wc-warning-soft: #2c2619;
+  --wc-danger: #d95c56;
+  --wc-danger-soft: #341b1e;
+  --wc-info: #4f8fd6;
+  --wc-info-soft: #16283d;
+  --wc-ring: #9b8bf0;
+  --wc-shadow-1: rgba(0, 0, 0, 0.32);
+  --wc-shadow-2: rgba(0, 0, 0, 0.45);
+  --wc-shadow-3: rgba(0, 0, 0, 0.55);
+  --wc-shadow-4: rgba(0, 0, 0, 0.65);
+  --wc-shadow-accent: rgba(124, 108, 240, 0.35);
+  --wc-hover: #242a41;
+}
+
+/* 晨光：暖象牙白背景、纸白卡片、深青色操作按钮。 */
+:root[data-theme="dawn"] {
+  --wc-bg: #faf4ea;
+  --wc-surface: #fffdf8;
+  --wc-surface-2: #f6efe2;
+  --wc-surface-3: #f1e9da;
+  --wc-surface-4: #ebe1cf;
+  --wc-inverse: #3a352c;
+  --wc-accent: #0f6b6b;
+  --wc-accent-hover: #0b5857;
+  --wc-accent-soft: #e0eeec;
+  --wc-accent-alt: #b5762a;
+  --wc-accent-alt-soft: #fbeed8;
+  --wc-on-accent: #ffffff;
+  --wc-on-warning: #ffffff;
+  --wc-on-danger: #ffffff;
+  --wc-on-success: #ffffff;
+  --wc-on-info: #ffffff;
+  --wc-text: #2f2a22;
+  --wc-text-2: #5d5445;
+  --wc-text-3: #8a8071;
+  --wc-text-4: #b3a897;
+  --wc-text-accent: #0f6b6b;
+  --wc-text-accent-soft: #4c7d79;
+  --wc-text-inverse: #fdf8ee;
+  --wc-text-success: #1f6b45;
+  --wc-text-warning: #8c5a0d;
+  --wc-text-danger: #a33a33;
+  --wc-text-info: #245c76;
+  --wc-border: #e8dfcd;
+  --wc-border-2: #daceb7;
+  --wc-border-accent: #c6dedb;
+  --wc-border-success: #c9e3d2;
+  --wc-border-warning: #f0dcb4;
+  --wc-border-danger: #f2cfca;
+  --wc-border-info: #c8dfe9;
+  --wc-success: #2f7d54;
+  --wc-success-soft: #e7f2ea;
+  --wc-warning: #9c6511;
+  --wc-warning-soft: #fbf0dc;
+  --wc-danger: #b23b34;
+  --wc-danger-soft: #fbe9e6;
+  --wc-info: #2b6a86;
+  --wc-info-soft: #e6f0f5;
+  --wc-ring: #4f9e9b;
+  --wc-shadow-1: rgba(96, 74, 40, 0.07);
+  --wc-shadow-2: rgba(96, 74, 40, 0.13);
+  --wc-shadow-3: rgba(96, 74, 40, 0.2);
+  --wc-shadow-4: rgba(70, 54, 28, 0.32);
+  --wc-shadow-accent: rgba(15, 107, 107, 0.22);
+  --wc-hover: #f4ecdd;
+}
+
+/* 星空探险：天蓝与靛蓝配色，橙黄点缀。 */
+:root[data-theme="starlight"] {
+  --wc-bg: #eaf3ff;
+  --wc-surface: #ffffff;
+  --wc-surface-2: #f4f9ff;
+  --wc-surface-3: #e8f1ff;
+  --wc-surface-4: #dceaff;
+  --wc-inverse: #16233f;
+  --wc-accent: #2a62cc;
+  --wc-accent-hover: #2256b5;
+  --wc-accent-soft: #e3edff;
+  --wc-accent-alt: #ff9a2e;
+  --wc-accent-alt-soft: #fff0dc;
+  --wc-on-accent: #ffffff;
+  --wc-on-warning: #2e1f05;
+  --wc-on-danger: #ffffff;
+  --wc-on-success: #ffffff;
+  --wc-on-info: #ffffff;
+  --wc-text: #17253f;
+  --wc-text-2: #3f567d;
+  --wc-text-3: #6a7fa6;
+  --wc-text-4: #9db0cc;
+  --wc-text-accent: #2a62cc;
+  --wc-text-accent-soft: #557ec4;
+  --wc-text-inverse: #f2f7ff;
+  --wc-text-success: #16714a;
+  --wc-text-warning: #9a570c;
+  --wc-text-danger: #b02f2f;
+  --wc-text-info: #0c6676;
+  --wc-border: #d8e6f9;
+  --wc-border-2: #c3d8f2;
+  --wc-border-accent: #bed4f4;
+  --wc-border-success: #c3e6d4;
+  --wc-border-warning: #f7ddb4;
+  --wc-border-danger: #f5cccc;
+  --wc-border-info: #bfe3ea;
+  --wc-success: #2b8f5f;
+  --wc-success-soft: #e4f5ec;
+  --wc-warning: #d0842a;
+  --wc-warning-soft: #fff2dd;
+  --wc-danger: #d24c4c;
+  --wc-danger-soft: #ffeaea;
+  --wc-info: #0f7f95;
+  --wc-info-soft: #e0f4f7;
+  --wc-ring: #7ba6f0;
+  --wc-shadow-1: rgba(30, 60, 110, 0.08);
+  --wc-shadow-2: rgba(30, 60, 110, 0.14);
+  --wc-shadow-3: rgba(30, 60, 110, 0.22);
+  --wc-shadow-4: rgba(20, 40, 80, 0.3);
+  --wc-shadow-accent: rgba(42, 98, 204, 0.25);
+  --wc-hover: #eaf3ff;
+}
+
+/* 草莓花园：浅粉底、莓红按钮。 */
+:root[data-theme="strawberry"] {
+  --wc-bg: #fff2f6;
+  --wc-surface: #ffffff;
+  --wc-surface-2: #fff7fa;
+  --wc-surface-3: #ffeaf1;
+  --wc-surface-4: #ffdde8;
+  --wc-inverse: #46232f;
+  --wc-accent: #cf3564;
+  --wc-accent-hover: #b02a52;
+  --wc-accent-soft: #ffe4ed;
+  --wc-accent-alt: #ff9ec0;
+  --wc-accent-alt-soft: #fff0f5;
+  --wc-on-accent: #ffffff;
+  --wc-on-warning: #2e1f05;
+  --wc-on-danger: #ffffff;
+  --wc-on-success: #ffffff;
+  --wc-on-info: #ffffff;
+  --wc-text: #3c2430;
+  --wc-text-2: #6b4453;
+  --wc-text-3: #95707e;
+  --wc-text-4: #bfa2ae;
+  --wc-text-accent: #b62954;
+  --wc-text-accent-soft: #b26b85;
+  --wc-text-inverse: #fff7fa;
+  --wc-text-success: #1a6c44;
+  --wc-text-warning: #8c5a0d;
+  --wc-text-danger: #ab3232;
+  --wc-text-info: #5746b8;
+  --wc-border: #f6dce4;
+  --wc-border-2: #eec6d2;
+  --wc-border-accent: #f4bdd0;
+  --wc-border-success: #c7e4d3;
+  --wc-border-warning: #f2dcb8;
+  --wc-border-danger: #f5cccc;
+  --wc-border-info: #d9d2f7;
+  --wc-success: #2b8f5f;
+  --wc-success-soft: #e7f4ec;
+  --wc-warning: #d0842a;
+  --wc-warning-soft: #fdf1e0;
+  --wc-danger: #d24c4c;
+  --wc-danger-soft: #ffeaea;
+  --wc-info: #6a5acd;
+  --wc-info-soft: #eeeafd;
+  --wc-ring: #f08aa9;
+  --wc-shadow-1: rgba(120, 40, 70, 0.07);
+  --wc-shadow-2: rgba(120, 40, 70, 0.13);
+  --wc-shadow-3: rgba(120, 40, 70, 0.2);
+  --wc-shadow-4: rgba(90, 25, 50, 0.28);
+  --wc-shadow-accent: rgba(207, 53, 100, 0.25);
+  --wc-hover: #ffeaf1;
+}
+
+/* 验证码保留原有数字对比，深夜模式下压低底色亮度。 */
+:root[data-theme="night"] .captcha-image,
+:root[data-theme="night"] .captcha-image-button img {
+  filter: invert(0.88) hue-rotate(180deg);
+}
+
+@media (min-width: 701px) and (max-width: 800px) {
+  .sidebar .brand-decor { display: none; }
+}
+
+/* 非经典主题下的补充细节：焦点环与选中文本。 */
+:root[data-themed] ::selection {
+  background: var(--wc-accent-soft);
+  color: var(--wc-text);
+}
+
+:root[data-themed] input::placeholder,
+:root[data-themed] textarea::placeholder {
+  color: var(--wc-text-4);
+}
+
+:root[data-themed] button:focus-visible,
+:root[data-themed] input:focus-visible,
+:root[data-themed] textarea:focus-visible,
+:root[data-themed] select:focus-visible,
+:root[data-themed] [role="radio"]:focus-visible {
+  outline: 3px solid var(--wc-ring);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- 主题选择器 */
+
+.theme-picker {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.theme-picker-legend {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: var(--wc-text-3);
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+.theme-picker-options {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.theme-picker.is-stacked .theme-picker-options {
+  grid-template-columns: 1fr;
+}
+
+.theme-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 6px 8px;
+  border: 1px solid var(--wc-border);
+  border-radius: 12px;
+  background: var(--wc-surface);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+
+.theme-option:hover {
+  border-color: var(--wc-border-accent);
+  background: var(--wc-hover);
+}
+
+.theme-option.is-selected {
+  border-color: var(--wc-accent);
+  background: var(--wc-accent-soft);
+}
+
+.theme-option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+
+.theme-option-preview {
+  display: flex;
+  width: 100%;
+  height: 26px;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid var(--wc-border-2);
+}
+
+.theme-option-preview i {
+  display: block;
+  height: 100%;
+}
+
+.theme-option-preview i:nth-child(1) {
+  flex: 3;
+}
+
+.theme-option-preview i:nth-child(2) {
+  flex: 2;
+}
+
+.theme-option-preview i:nth-child(3) {
+  flex: 1;
+}
+
+.theme-option-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.theme-option-name {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--wc-text-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.theme-option.is-selected .theme-option-name {
+  color: var(--wc-text-accent);
+}
+
+.theme-option-check {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 900;
+  color: var(--wc-on-accent);
+  background: var(--wc-accent);
+}
+
+.theme-option:focus-within {
+  outline: 3px solid var(--wc-ring);
+  outline-offset: 2px;
+}
+
+.theme-picker.is-stacked .theme-option {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.theme-picker.is-stacked .theme-option-text {
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+}
+
+.theme-picker.is-stacked .theme-option-preview {
+  width: 52px;
+  flex: 0 0 52px;
+  height: 24px;
+}
+
+.theme-picker.is-stacked .theme-option-description {
+  font-size: 11px;
+  color: var(--wc-text-3);
+  line-height: 1.5;
+}
+
+/* 顶栏主题菜单 */
+.theme-menu {
+  position: relative;
+  flex: none;
+  justify-self: end;
+}
+
+.theme-menu .theme-menu-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 11px;
+  border: 1px solid var(--wc-border-2);
+  border-radius: 12px;
+  background: var(--wc-surface);
+  color: var(--wc-text-2);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.theme-menu-trigger .theme-option-preview {
+  width: 30px;
+  height: 17px;
+  border-radius: 5px;
+}
+
+.theme-menu .theme-menu-trigger:hover,
+.theme-menu .theme-menu-trigger[aria-expanded="true"] {
+  border-color: var(--wc-border-accent);
+  background: var(--wc-hover);
+  color: var(--wc-text-accent);
+}
+
+.theme-menu-options {
+  position: absolute;
+  z-index: 3;
+  inset: calc(100% + 6px) 0 auto auto;
+  width: min(300px, calc(100vw - 32px));
+  max-height: min(360px, calc(100dvh - 138px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  border: 1px solid var(--wc-border-2);
+  border-radius: 14px;
+  background: var(--wc-surface);
+  box-shadow: 0 12px 36px var(--wc-shadow-2);
+}
+
+.theme-menu-options .theme-menu-option {
+  display: grid;
+  grid-template-columns: 35px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 8px;
+  text-align: start;
+  background: transparent;
+  color: var(--wc-text);
+}
+
+.theme-menu-option .theme-option-preview { height: 22px; }
+.theme-menu-option strong { display: block; font-size: 13px; }
+.theme-menu-option small { display: block; margin-top: 2px; color: var(--wc-text-2); font-size: 11px; line-height: 1.4; }
+.theme-menu-options .theme-menu-option[aria-checked="true"] { background: var(--wc-accent-soft); color: var(--wc-text-accent); }
+.theme-menu-options .theme-menu-option:hover { background: var(--wc-hover); }
+.theme-menu-options .theme-menu-option:focus-visible,
+.theme-menu .theme-menu-trigger:focus-visible { outline: 2px solid var(--wc-ring); outline-offset: -2px; }
+
+@media (max-width: 700px) {
+  .theme-menu .theme-menu-trigger { padding-inline: 8px; gap: 5px; }
+  .theme-menu .theme-menu-name { display: none; }
+}
+
+/* 登录卡片头行：品牌在左，主题下拉在右上角（与登录后顶栏同一入口形态）。 */
+.auth-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* 设置页中的主题分区。 */
+.account-theme-section {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--wc-border);
+}
+
+.account-theme-section p {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ------------------------------------------------------------ 主题装饰元素 */
+
+.theme-decor {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* 导航品牌区的装饰：星空探险的火箭与星球、草莓花园的草莓与花朵。 */
+.brand-decor {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 2px;
+  flex-shrink: 0;
+}
+
+.brand-decor svg {
+  display: block;
+}
+
+.auth-card .brand > .brand-decor {
+  display: inline-flex;
+}
+
+/* 学习卡片边角装饰：位于卡片角落，不遮挡正文与操作区。 */
+.card-corner-decor {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* 卡片库的角饰与操作菜单同处顶部，给单词和学习集选择器留出空间。 */
+.library-flashcard > .card-corner-decor {
+  top: 24px;
+  right: 8px;
+  bottom: auto;
+  transform: scale(0.7);
+  transform-origin: top right;
+}
+
+.study-card > .card-corner-decor {
+  z-index: 0;
+}
+
+@media (max-width: 700px) {
+  .study-card > .card-corner-decor {
+    right: 6px;
+    bottom: 4px;
+    transform: scale(0.8);
+    transform-origin: bottom right;
+  }
+}

@@ -1,0 +1,48 @@
+.paper-builder h2, .paper-history h2, .paper-summary h2, .paper-session-heading h2 { margin: 0; font-size: 18px; }
+.paper-builder .section-head, .paper-history .section-head { height: auto; gap: 10px; }
+.paper-builder fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.paper-fields, .paper-quotas, .paper-card-options, .paper-scores { display: grid; gap: 12px; }
+.paper-fields { grid-template-columns: minmax(160px, 2fr) repeat(2, minmax(128px, 1fr)); margin-block: 16px; }
+.paper-builder label { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 13px; color: #605c78; }
+.paper-builder input:not([type="checkbox"]) { width: 100%; min-width: 0; padding: 9px; border: 1px solid #e4e2ef; border-radius: 9px; color: #38344a; }
+.paper-fields select { width: 100%; }
+.paper-quotas { grid-template-columns: repeat(auto-fit, minmax(81px, 1fr)); margin-bottom: 14px; }
+.paper-create-actions { justify-content: flex-end; }
+.paper-picker { padding: 12px; margin: 0 0 16px; border: 1px solid #ececf4; border-radius: 13px; }
+.paper-card-options { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 12px 0; }
+.paper-card-options label { flex-direction: row; align-items: flex-start; gap: 7px; }
+.paper-card-options span { min-width: 0; overflow-wrap: anywhere; }
+.paper-card-options small { margin-inline-start: 6px; color: #696480; }
+.paper-preview { margin-top: 18px; padding-top: 14px; border-top: 1px solid #ececf4; }
+.paper-preview ol { max-height: 235px; overflow: auto; padding-inline-start: 24px; }
+.paper-preview li { padding-block: 4px; overflow-wrap: anywhere; }
+.paper-history ul, .paper-scores { padding: 0; list-style: none; }
+.paper-history li, .paper-scores li { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #ececf4; padding-block: 10px; }
+.paper-history li div { min-width: 0; overflow-wrap: anywhere; }
+.paper-history li button { flex-shrink: 0; }
+.paper-history li small, .paper-review small { display: block; margin-top: 4px; color: #696480; }
+.paper-session-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; }
+.paper-session-heading > div { min-width: 0; overflow-wrap: anywhere; }
+.paper-session-heading button { flex-shrink: 0; }
+.paper-scores { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.paper-review { margin-top: 18px; }
+.paper-review li { padding-block: 7px; overflow-wrap: anywhere; }
+/* 组卷预设模板卡：只填充既有表单，配色走主题变量。 */
+.paper-presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.paper-preset-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
+  padding: 14px 16px; border: 1px solid var(--wc-border-2); border-radius: var(--wc-radius-card);
+  background: var(--wc-surface); color: var(--wc-text); font: inherit; text-align: left; cursor: pointer;
+}
+.paper-preset-card:hover { background: var(--wc-hover); border-color: var(--wc-border-accent); }
+.paper-preset-card:focus-visible { outline: 2px solid var(--wc-ring); outline-offset: 2px; }
+.paper-preset-card strong { font-size: 15px; }
+.paper-preset-card small { color: var(--wc-text-2); font-size: 12px; }
+.paper-preset-action { margin-top: 4px; color: var(--wc-text-accent); font-size: 12px; font-weight: 700; }
+@media (max-width: 720px) {
+  .paper-presets { grid-template-columns: 1fr; }
+  .paper-fields, .paper-card-options { grid-template-columns: 1fr; }
+  .paper-builder .section-head, .paper-history .section-head { flex-wrap: wrap; }
+  .paper-session-heading { flex-wrap: wrap; }
+  .paper-create-actions { justify-content: flex-start; }
+}

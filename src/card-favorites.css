@@ -1,0 +1,81 @@
+/* 卡片收藏星形按钮：颜色只走主题变量（未收藏弱色、已收藏用主题 warning 色）。 */
+.card-favorite-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--wc-text-3);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.card-favorite-btn:hover {
+  color: var(--wc-text-2);
+  background: var(--wc-surface-3);
+}
+.card-favorite-btn.is-favorited {
+  color: var(--wc-warning);
+}
+.card-favorite-btn.is-favorited:hover {
+  color: var(--wc-warning);
+  background: var(--wc-surface-3);
+}
+.card-favorite-btn:focus-visible {
+  outline: 3px solid var(--wc-ring);
+  outline-offset: 1px;
+}
+
+/* 卡片库页「只看收藏」筛选开关。 */
+.library-favorites-filter {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--wc-border-accent);
+  border-radius: 999px;
+  background: var(--wc-surface);
+  color: var(--wc-text-2);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.library-favorites-filter[aria-pressed="true"] {
+  background: var(--wc-accent-soft);
+  border-color: var(--wc-accent);
+  color: var(--wc-text-accent);
+}
+
+/* 卡片库卡片顶行右侧操作组（收藏星形 + 管理菜单）。
+   管理菜单是绝对定位（right:6px、宽 26px）压在顶行右侧，会盖住星钮点击热区；
+   故预留菜单占宽（几何腾位），星钮与菜单触发钮各占其区、互不覆盖（提层级会反噬互盖）。 */
+.library-card-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding-right: 34px;
+}
+
+.practice-head-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 练习题卡反馈气泡（z-index 6）弹出时不得遮挡右上角收藏钮：
+   星钮在题头行内以定位+更高层级压过气泡（简单层级方案，气泡宽度与文案布局不变）。 */
+.practice-head .card-favorite-btn {
+  position: relative;
+  z-index: 7;
+}
+/* hideHead 的专注题头在题卡外：题卡内右上角浮动星钮同样高于反馈气泡层级。 */
+.practice > .card-favorite-btn.is-floating {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 7;
+  background: var(--wc-surface);
+  border: 1px solid var(--wc-border);
+}

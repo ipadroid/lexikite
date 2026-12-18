@@ -1,0 +1,42 @@
+[
+  {
+    "name": "single match",
+    "card": { "type": "word", "word": "apple", "example": "I eat an apple every day." },
+    "expected": "I eat an _____ every day."
+  },
+  {
+    "name": "all whole matches regardless of case",
+    "card": { "type": "word", "word": "apple", "example": "APPLE, apple! Pineapple, apples, apple_pie, apple2; Apple" },
+    "expected": "_____, _____! Pineapple, apples, apple_pie, apple2; _____"
+  },
+  {
+    "name": "only partial matches",
+    "card": { "type": "word", "word": "apple", "example": "Pineapple and apples." },
+    "expected": ""
+  },
+  {
+    "name": "multiword match",
+    "card": { "type": "word", "word": "ice cream", "example": "Ice cream or ICE CREAM? Iced cream or ice creams?" },
+    "expected": "_____ or _____? Iced cream or ice creams?"
+  },
+  {
+    "name": "literal regular expression characters",
+    "card": { "type": "word", "word": "a.b", "example": "a.b, A.B, and acb." },
+    "expected": "_____, _____, and acb."
+  },
+  {
+    "name": "punctuation still requires an outer word boundary",
+    "card": { "type": "word", "word": "C++", "example": "I learn C++." },
+    "expected": ""
+  },
+  {
+    "name": "empty example",
+    "card": { "type": "word", "word": "apple", "example": "" },
+    "expected": ""
+  },
+  {
+    "name": "sentence card",
+    "card": { "type": "sentence", "word": "I eat an apple", "example": "I eat an apple every day." },
+    "expected": ""
+  }
+]

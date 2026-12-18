@@ -1,0 +1,109 @@
+/* 共用单元选择器（练习页 / 学习页）：配色全部走主题变量，五套主题同源。
+   触发钮与弹框单元卡均为中性表面色 + accent 选中态，不写死示例色。 */
+.unit-scope-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--wc-border);
+  border-radius: 999px;
+  background: var(--wc-surface);
+  color: var(--wc-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  max-width: 100%;
+}
+.unit-scope-trigger:hover { background: var(--wc-hover); }
+.unit-scope-trigger:focus-visible { outline: 2px solid var(--wc-ring); outline-offset: 2px; }
+.unit-scope-prefix {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--wc-accent-soft);
+  color: var(--wc-text-accent);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.unit-scope-current {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.unit-scope-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--wc-text-accent);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.unit-scope-dialog { display: grid; gap: 20px; }
+.unit-scope-quick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.unit-scope-course h3 {
+  margin: 0 0 10px;
+  color: var(--wc-text-2);
+  font-size: 14px;
+}
+.unit-scope-section + .unit-scope-section { margin-top: 14px; }
+.unit-scope-section h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  color: var(--wc-text);
+  font-size: 14px;
+}
+.unit-scope-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.unit-scope-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-height: 64px;
+  padding: 10px 14px;
+  border: 1px solid var(--wc-border-2);
+  border-radius: var(--wc-radius-card);
+  background: var(--wc-surface);
+  color: var(--wc-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.unit-scope-option:hover { background: var(--wc-hover); }
+.unit-scope-option.is-selected {
+  border-color: var(--wc-accent);
+  background: var(--wc-accent-soft);
+}
+.unit-scope-option:focus-visible { outline: 2px solid var(--wc-ring); outline-offset: 2px; }
+.unit-scope-option-code {
+  color: var(--wc-text-accent);
+  font-size: 12px;
+  font-weight: 800;
+}
+.unit-scope-option-name { font-size: 15px; font-weight: 700; }
+.unit-scope-option-count { color: var(--wc-text-3); font-size: 12px; }
+.unit-scope-option-check {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: var(--wc-accent);
+}
+
+@media (max-width: 640px) {
+  .unit-scope-grid, .unit-scope-quick { grid-template-columns: minmax(0, 1fr); }
+  .unit-scope-trigger { font-size: 13px; padding: 6px 12px; }
+}

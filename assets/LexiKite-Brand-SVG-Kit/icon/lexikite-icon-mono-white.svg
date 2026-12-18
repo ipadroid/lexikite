@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <title>LexiKite Icon</title>
+  <defs>
+    <mask id="lk-mono-mask">
+      <rect x="0" y="0" width="512" height="512" fill="#FFFFFF"/>
+      <!-- True transparent cutouts for open book pages -->
+      <path d="M 246,336 C 212,276 150,254 90,258 L 106,288 C 158,284 214,304 246,356 C 278,304 334,284 386,288 L 402,258 C 342,254 280,276 246,336 Z" fill="#000000"/>
+      <path d="M 246,304 C 218,250 166,218 108,210 L 118,238 C 168,242 216,268 246,320 C 276,268 324,242 374,238 L 384,210 C 326,218 274,250 246,304 Z" fill="#000000" opacity="0.65"/>
+    </mask>
+    </defs>
+  
+  <g>
+    
+        <g id="lk-kite-mono">
+          <path d="M 240,30 Q 246,23 252,30 L 432,205 Q 440,213 433,221 L 252,421 Q 246,428 240,421 L 59,221 Q 52,213 60,205 Z" fill="#FFFFFF" mask="url(#lk-mono-mask)"/>
+          
+        <path d="M 240,420 C 239,468 292,482 338,460 C 366,446 388,438 408,442 C 390,428 364,434 334,448 C 294,466 256,456 251,420 Z" fill="#FFFFFF"/>
+        <path d="M 332,448 L 321,402 Q 344,395 371,403 L 353,442 Z" fill="#FFFFFF" opacity="0.82"/>
+        <path d="M 388,434 C 412,422 440,428 462,446 L 440,458 L 446,481 C 424,472 405,459 388,445 Z" fill="#FFFFFF"/>
+        
+        </g>
+        
+  </g>
+</svg>

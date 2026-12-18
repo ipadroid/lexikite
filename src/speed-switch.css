@@ -1,0 +1,44 @@
+/* 语速单按钮胶囊（SpeedSwitch，独立类名）：整胶囊是一个 role=switch 按钮，只显示当前语速态，
+   点击任意位置来回切换。配色全部走主题变量，五套主题同源：表面底+accent 边框（2px）
+   +accent 图标+text-accent 文字。翻译开关仍用下方 .speed-switch 规则，不受影响。 */
+.speed-segmented { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; min-height: 44px; padding: 6px 14px; border: 2px solid var(--wc-accent); border-radius: 999px; background: var(--wc-surface); box-shadow: 0 2px 12px var(--wc-shadow-1); color: var(--wc-text-accent); font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .18s, color .18s, border-color .18s; }
+.speed-segmented svg { width: 15px; height: 15px; flex-shrink: 0; color: var(--wc-accent); }
+.speed-segmented:hover { background: var(--wc-hover); }
+.speed-segmented:focus-visible { outline: 2px solid var(--wc-ring); outline-offset: 2px; }
+/* 翻译开关（StudyDeck）复用：保留原 .speed-switch 样式，不得改动其外观。 */
+.speed-switch { display: grid; place-items: center; width: 50px; min-height: 44px; padding: 0; border: 0; background: transparent; border-radius: 12px; }
+.speed-switch-track { display: block; position: relative; width: 42px; height: 24px; border-radius: 20px; background: #e3def5; transition: background .18s; }
+.speed-switch-thumb { position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: white; box-shadow: 0 1px 4px #65568133; transform: translateX(0); transition: transform .18s; }
+.speed-switch[aria-checked=true] .speed-switch-track { background: #8271df; }
+.speed-switch[aria-checked=true] .speed-switch-thumb { transform: translateX(18px); }
+.speed-switch:hover .speed-switch-track { box-shadow: 0 0 0 3px #8170da12; }
+.topbar .crumb { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.topbar { gap: 12px; }
+.topbar .crumb-root { padding: 0; color: inherit; }
+.topbar .top-actions { gap: 16px; flex-shrink: 0; }
+.topbar .sync-button { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 104px; min-height: 44px; padding: 8px 12px; border: 1px solid #e4dff4; border-radius: 12px; background: #fff; color: #7364ce; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.topbar .sync-button:hover { background: #f0ecff; }
+.topbar .sync-button:disabled { cursor: wait; opacity: .7; }
+.sync-button[aria-busy=true] svg { animation: sync-spin 1s linear infinite; }
+.sync-announcement { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.connection-status { margin: 0 0 18px; padding: 10px 14px; border: 1px solid #ece2c8; border-radius: 10px; background: #fffbf0; color: #8d7442; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+@keyframes sync-spin { to { transform: rotate(360deg); } }
+@media (max-width: 1180px) {
+  .topbar { gap: 8px; }
+  .topbar .crumb-root, .topbar .crumb-divider { display: none; }
+  .topbar .top-actions { gap: 8px; }
+  .topbar .sync-button { min-width: 44px; width: 44px; padding: 0; }
+  .topbar .sync-button > span { display: none; }
+}
+@media (max-width: 700px) {
+  .connection-status { padding: 8px 10px; font-size: 11px; }
+}
+@media (max-width: 700px) {
+  .speed-segmented { gap: 5px; padding: 5px 10px; font-size: 11px; }
+  .speed-segmented svg { width: 14px; height: 14px; }
+}
+@media (max-width: 430px) {
+  .speed-segmented { padding: 5px 8px; font-size: 11px; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .speed-switch-track, .speed-switch-thumb, .speed-segmented { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sync-button[aria-busy=true] svg { animation: none; } }

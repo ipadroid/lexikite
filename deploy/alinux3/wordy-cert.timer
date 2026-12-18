@@ -1,0 +1,10 @@
+[Unit]
+Description=Check Wordy public IP certificate twice per day
+
+[Timer]
+OnCalendar=*-*-* 01,13:20:00
+RandomizedDelaySec=20min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

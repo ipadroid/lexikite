@@ -1,0 +1,31 @@
+.panel .audio-library-help { margin-bottom: 0; font-size: 12px; }
+.audio-library-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #eeeef5;
+}
+.audio-library-filters, .audio-library-pagination, .audio-library-pagination form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.audio-library-pagination span { color: #605c78; font-size: 13px; white-space: nowrap; }
+.audio-library-pagination input {
+  width: 62px;
+  height: 38px;
+  padding: 6px;
+  border: 1px solid #e3e2ef;
+  border-radius: 9px;
+  color: #605c78;
+}
+.audio-library-list .library-row:last-child { border-bottom: 0; }
+.audio-library-list .upload-label:focus-within { outline: 3px solid #b7afff; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .audio-library-toolbar button, .audio-library-pagination input { min-height: 44px; }
+  .audio-library-toolbar button { padding: 8px; }
+}

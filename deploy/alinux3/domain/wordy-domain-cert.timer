@@ -1,0 +1,10 @@
+[Unit]
+Description=Check Wordy domain certificate twice per day
+
+[Timer]
+OnCalendar=*-*-* 02,14:20:00
+RandomizedDelaySec=20min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

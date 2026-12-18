@@ -1,0 +1,15 @@
+[Unit]
+Description=Wordy ACME HTTP-01 challenge responder
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStartPre=-/usr/bin/podman rm -f wordy-acme
+ExecStart=/usr/bin/podman run --rm --pull=never --name wordy-acme --network host --memory 32m --volume /etc/wordy/acme-nginx.conf:/etc/nginx/nginx.conf:ro --volume /etc/nginx/html/h5:/webroot:ro --entrypoint /usr/sbin/nginx 4e1b6bae1e48cdbde8e6ec3e6ee42d86ad4780156e75790465bf6fb16c551c27 -g "daemon off;"
+ExecStop=/usr/bin/podman stop --time 5 wordy-acme
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

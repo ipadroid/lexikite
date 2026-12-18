@@ -1,0 +1,268 @@
+.public-library-switch,
+.textbook-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+}
+
+.public-library-switch {
+  margin-bottom: 12px;
+}
+
+.public-library-switch button[aria-pressed="true"],
+.textbook-unit-pick[aria-pressed="true"] {
+  border-color: #8d78d4;
+  background: #eee9ff;
+  color: #4f369d;
+}
+
+.textbook-panel,
+.textbook-panel .course-section-box,
+.textbook-volume {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.textbook-panel .section-head {
+  height: auto;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.textbook-panel h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.textbook-panel h5 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.textbook-volume {
+  margin-top: 12px;
+}
+
+.textbook-volume .section-head .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.textbook-fieldset {
+  min-inline-size: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.textbook-fieldset legend {
+  padding: 0;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.textbook-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+}
+
+.textbook-description {
+  grid-column: 1 / -1;
+}
+
+.textbook-fieldset label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.textbook-fieldset input,
+.textbook-fieldset textarea,
+.textbook-fieldset select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #e4e2ef;
+  border-radius: 9px;
+  padding: 8px 10px;
+  background: #fff;
+  color: #373a49;
+}
+
+.textbook-actions label {
+  flex: 1 1 12rem;
+}
+
+.textbook-list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  padding-inline-start: 0;
+  margin-block: 14px;
+}
+
+.textbook-unit-editor {
+  border: 1px solid #e4e0f2;
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fcfbff;
+  display: grid;
+  gap: 10px;
+}
+
+.textbook-unit-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.textbook-unit-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.textbook-unit-editor .textbook-unit-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-block: 0;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.textbook-unit-code span {
+  white-space: nowrap;
+  font-size: 13px;
+  color: #5c5875;
+}
+
+.textbook-unit-code input {
+  width: auto;
+  flex: 1 1 120px;
+  min-width: 100px;
+}
+
+.textbook-unit-controls .textbook-actions {
+  margin-left: auto;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+/* 管理单元右侧抽屉（教材管理页）：配色走主题变量。 */
+.volume-units-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(41, 32, 57, 0.45);
+  display: flex;
+  justify-content: flex-end;
+}
+.volume-units-drawer {
+  width: min(440px, 94vw);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--wc-surface);
+  color: var(--wc-text);
+  box-shadow: var(--wc-shadow-3);
+  animation: volume-units-drawer-in .22s ease;
+}
+@keyframes volume-units-drawer-in {
+  from { transform: translateX(24px); opacity: .6; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.volume-units-drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 12px;
+  border-bottom: 1px solid var(--wc-border);
+}
+.volume-units-drawer-header h2 { margin: 0; font-size: 17px; }
+.volume-units-drawer-header p { margin: 4px 0 0; color: var(--wc-text-3); font-size: 12px; }
+.volume-units-drawer-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--wc-text-2);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.volume-units-drawer-close:hover { background: var(--wc-hover); }
+.volume-units-drawer-body { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 20px 20px; }
+.volume-units-drawer-body .inline-editor-form { border: 0; background: transparent; padding: 0; }
+.volume-units-assigned-title { margin: 14px 0 0; font-size: 14px; }
+.volume-units-add-list { display: grid; gap: 8px; margin-top: 18px; }
+.volume-units-add-list h4 { margin: 0; font-size: 14px; }
+.volume-units-add-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px dashed var(--wc-border-2);
+  border-radius: 12px;
+  background: var(--wc-surface-2);
+  font-size: 13px;
+}
+.volume-units-add-btn {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--wc-accent-soft);
+  color: var(--wc-text-accent);
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.volume-units-add-btn:hover { background: var(--wc-hover); }
+.volume-units-remove-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 10px;
+  background: var(--wc-danger-soft);
+  border-color: var(--wc-border-danger);
+  color: var(--wc-text-danger);
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .volume-units-drawer { animation: none; }
+}
+
+/* 公共教材册行反馈与说明：跟教材页册区同口径。 */
+.textbook-feedback { margin: 12px 20px 0; }
+.admin-textbook-new-course { margin-left: auto; }
+.admin-section-hint { padding: 0 20px 12px; margin: 0; font-size: 13px; }
+.textbook-volume-desc { padding: 14px 20px 0; margin: 0; }
+
+.textbook-unit-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  width: 100%;
+  padding: 8px 10px;
+  white-space: normal;
+  text-align: start;
+}
+
+.textbook-preview > .panel {
+  margin-block: 12px;
+}

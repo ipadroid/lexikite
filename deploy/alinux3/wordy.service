@@ -1,0 +1,28 @@
+[Unit]
+Description=Wordy English flashcards API
+After=network.target wordy-tts.service
+Wants=wordy-tts.service
+
+[Service]
+Type=simple
+User=wordy
+Group=wordy
+WorkingDirectory=/opt/wordy/current
+EnvironmentFile=/etc/wordy/wordy.env
+Environment=LD_LIBRARY_PATH=/opt/wordy/current/bin/lib
+ExecStart=/opt/wordy/current/wordy
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=35s
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/wordy
+MemoryAccounting=true
+MemoryLimit=200M
+CPUQuota=160%
+
+[Install]
+WantedBy=multi-user.target

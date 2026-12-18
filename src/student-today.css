@@ -1,0 +1,55 @@
+.student-today {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+.student-today-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.student-today-head h2 {
+  margin: 0;
+}
+.student-today-learner {
+  color: var(--wc-text-2);
+  font-size: 14px;
+}
+.student-today-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border: 1px solid var(--wc-border);
+  border-radius: 16px;
+  padding: 16px clamp(12px, 3vw, 20px);
+  background: var(--wc-surface-2, var(--wc-surface));
+  min-width: 0;
+}
+.student-today-cta h3 {
+  margin: 0 0 4px;
+}
+.student-today-cta p {
+  margin: 0;
+}
+.student-today-cta button {
+  min-height: 48px;
+  font-size: 16px;
+}
+.student-today-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  color: var(--wc-text-2);
+  font-size: 14px;
+}
+.student-today-failed {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}

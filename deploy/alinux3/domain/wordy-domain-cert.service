@@ -1,0 +1,11 @@
+# 模板：--domains your-domain.example 为占位，部署前替换为真实域名。
+[Unit]
+Description=Check and renew the Wordy domain certificate
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/opt/wordy/tools/lego run --accept-tos --domains your-domain.example --path /var/lib/wordy-acme --http --http.webroot /etc/nginx/html/h5 --deploy-hook "/usr/bin/systemctl try-reload-or-restart wordy-proxy.service"
+TimeoutStartSec=5min

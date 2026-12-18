@@ -1,0 +1,100 @@
+/* R07 StudyFocusDeck 专用样式：普通文档流，不依赖旧 StudyDeck 定高/覆盖层。
+   令牌映射到现有主题变量 --wc-text-accent（主色）/ --wc-text-2（弱化文字）/ --wc-bg（页面背景）。 */
+.study-focus {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: 16px clamp(12px, 3vw, 24px);
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.study-focus .focus-header,
+.study-focus .focus-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.study-focus progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--wc-text-accent);
+}
+.focus-word-card {
+  background: var(--wc-surface);
+  border: 1px solid var(--wc-border);
+  border-radius: 20px;
+  min-height: 260px;
+  padding: clamp(16px, 4vw, 32px);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 14px;
+  text-align: center;
+  min-width: 0;
+}
+.focus-word-card h2 {
+  font-size: clamp(28px, 5vw, 48px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  margin: 0;
+  max-width: 100%;
+}
+.focus-emoji {
+  font-size: clamp(40px, 8vw, 72px);
+  line-height: 1.15;
+}
+.focus-ipa {
+  font-size: 16px;
+  color: var(--wc-text-2);
+  margin: 0;
+}
+.focus-definition,
+.focus-lookup {
+  border-top: 1px solid var(--wc-border);
+  padding-block-start: 16px;
+  width: 100%;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.focus-definition p {
+  font-size: 18px;
+  line-height: 1.5;
+}
+.focus-actions {
+  position: sticky;
+  bottom: 0;
+  background: var(--wc-bg, var(--wc-surface));
+  padding: 12px 0 max(12px, env(safe-area-inset-bottom));
+  z-index: 2;
+}
+.focus-actions button {
+  flex: 1;
+  min-height: 48px;
+  font-size: 16px;
+}
+.study-focus button {
+  min-height: 44px;
+}
+@media (max-height: 650px) and (orientation: landscape) {
+  .focus-word-card {
+    min-height: 180px;
+    padding: 16px;
+  }
+  .focus-emoji {
+    font-size: 36px;
+  }
+  .focus-actions {
+    position: static;
+  }
+}
+.study-focus .focus-sentence-translation {
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.study-focus .focus-lookup-close {
+  margin-bottom: 8px;
+}

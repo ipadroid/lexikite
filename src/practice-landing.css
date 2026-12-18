@@ -1,0 +1,270 @@
+/* 练习页落地页与专注答题头：配色全部走主题变量，五套主题同源，不写死示例色。 */
+/* 落地页顶部留白收敛：整体上移（内容区顶部内边距在此页只留 6px）。 */
+.content.practice-content { padding-top: 6px; }
+.practice-scope-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0 0 8px;
+  padding: 6px 10px;
+}
+.practice-scope-segments {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--wc-border);
+  border-radius: 999px;
+  background: var(--wc-surface-3);
+}
+.practice-scope-segments button {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--wc-text-2);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.practice-scope-segments button:hover { background: var(--wc-hover); }
+.practice-scope-segments button[aria-pressed="true"] {
+  background: var(--wc-surface);
+  border-color: var(--wc-accent);
+  color: var(--wc-text-accent);
+}
+.practice-scope-segments button:focus-visible { outline: 2px solid var(--wc-ring); outline-offset: 2px; }
+.practice-scope-segments .practice-scope-count {
+  margin-left: 5px;
+  color: var(--wc-text-3);
+  font-weight: 800;
+}
+.practice-scope-segments button[aria-pressed="true"] .practice-scope-count { color: var(--wc-text-accent); }
+
+.practice-scene-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 10px;
+}
+.practice-scene-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--wc-border-2);
+  border-radius: var(--wc-radius-button);
+  background: var(--wc-surface);
+  color: var(--wc-text-2);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.practice-scene-tabs button:hover { background: var(--wc-hover); }
+.practice-scene-tabs button[aria-pressed="true"] {
+  border-color: var(--wc-accent);
+  background: var(--wc-accent);
+  color: var(--wc-on-accent);
+}
+.practice-scene-tabs button:focus-visible { outline: 2px solid var(--wc-ring); outline-offset: 2px; }
+
+.practice-landing { display: grid; gap: 12px; }
+/* 智能混练收为标题行右侧的紧凑入口（不再整行大卡）。 */
+.practice-smart-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px 7px 12px;
+  border: 1px solid var(--wc-border-accent);
+  border-radius: 16px;
+  background: linear-gradient(120deg, var(--wc-accent-soft), var(--wc-surface));
+  flex-shrink: 0;
+}
+.practice-smart-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--wc-accent);
+  color: var(--wc-on-accent);
+  flex-shrink: 0;
+}
+.practice-smart-text { min-width: 0; }
+.practice-smart-text strong { display: block; font-size: 14px; line-height: 1.35; }
+.practice-smart-text small { display: block; color: var(--wc-text-2); font-size: 12px; line-height: 1.35; }
+.practice-smart-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 7px 16px;
+  border: 0;
+  border-radius: var(--wc-radius-button);
+  background: var(--wc-accent);
+  color: var(--wc-on-accent);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.practice-smart-start:hover { background: var(--wc-accent-hover); }
+.practice-smart-start:disabled { opacity: .45; cursor: default; }
+
+.practice-landing-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.practice-landing-title { display: grid; gap: 2px; }
+.practice-landing-title h3 { margin: 0; font-size: 16px; }
+.practice-landing-title small, .practice-landing-head small { color: var(--wc-text-3); font-size: 12px; }
+
+.practice-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.practice-mode-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 132px;
+  padding: 18px;
+  border: 1px solid var(--wc-border);
+  border-radius: var(--wc-radius-card);
+  background: var(--wc-surface);
+  color: var(--wc-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.practice-mode-card:hover { background: var(--wc-hover); border-color: var(--wc-border-accent); }
+.practice-mode-card:focus-visible { outline: 2px solid var(--wc-ring); outline-offset: 2px; }
+.practice-mode-card:disabled { opacity: .5; cursor: default; }
+.practice-mode-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--wc-surface-4);
+  color: var(--wc-text-accent);
+}
+.practice-mode-name { font-size: 16px; font-weight: 800; }
+.practice-mode-name small { margin-left: 6px; color: var(--wc-text-3); font-size: 12px; font-weight: 600; }
+.practice-mode-desc { color: var(--wc-text-2); font-size: 13px; }
+.practice-mode-count {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--wc-surface-3);
+  color: var(--wc-text-2);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* 专注头与下方题卡同宽同轴：题卡 .practice 为 max-width:800px 居中，专注头同步限宽居中，上下等长对齐。 */
+.practice-focus-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 800px;
+  margin: 4px auto 12px;
+  padding: 10px 14px;
+}
+.practice-focus-head + .practice { margin-top: 0; }
+.practice-focus-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 7px 14px;
+  border: 1px solid var(--wc-border-2);
+  border-radius: 999px;
+  background: var(--wc-surface);
+  color: var(--wc-text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.practice-focus-exit:hover { background: var(--wc-hover); }
+.practice-focus-meta { flex: 1 1 180px; min-width: 0; display: grid; gap: 6px; }
+.practice-focus-meta > span { color: var(--wc-text-2); font-size: 13px; font-weight: 700; }
+.practice-progress-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--wc-surface-3);
+  overflow: hidden;
+}
+.practice-progress-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--wc-accent);
+  transition: width .25s ease;
+}
+.practice-focus-count {
+  color: var(--wc-text-2);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.practice-sound-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 7px 14px;
+  border: 1px solid var(--wc-border-2);
+  border-radius: 999px;
+  background: var(--wc-surface);
+  color: var(--wc-text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.practice-sound-btn:hover { background: var(--wc-hover); }
+.practice-detail-back { align-self: flex-start; margin-bottom: 8px; }
+
+.typing-warmup-badge {
+  background: var(--wc-warning-soft);
+  color: var(--wc-text-warning);
+  border-color: var(--wc-border-warning);
+}
+.typing-exit-btn {
+  min-height: 40px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .practice-mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .practice-smart-card { width: 100%; justify-content: space-between; }
+  .practice-mode-grid { grid-template-columns: minmax(0, 1fr); }
+  .practice-mode-card { min-height: 0; }
+  .practice-scope-segments { width: 100%; overflow-x: auto; }
+  .practice-scope-segments button { flex: 1 0 auto; }
+  .practice-focus-head { flex-wrap: wrap; }
+  .practice-focus-meta { order: 3; flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .practice-progress-bar > span { transition: none; }
+}

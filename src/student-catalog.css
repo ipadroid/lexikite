@@ -1,0 +1,136 @@
+/* R09 学生只读教材：纵向可搜索单元列表（不用轮播），样式位于 src/ 根目录（见 student-shell.css 头注）。 */
+.student-catalog {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.student-catalog-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+}
+.student-catalog-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--wc-border);
+  background: var(--wc-surface);
+  color: var(--wc-text);
+  padding: 10px 14px;
+}
+.student-catalog-course {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.student-catalog-course-head h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.student-catalog-progress {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.student-catalog-progress-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 13px;
+  color: var(--wc-text-2);
+}
+.student-catalog-progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--wc-surface-3, var(--wc-surface-2));
+  overflow: hidden;
+}
+.student-catalog-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--wc-accent);
+}
+.student-catalog-section {
+  border-top: 1px solid var(--wc-border);
+  padding-top: 12px;
+  min-width: 0;
+}
+.student-catalog-section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.student-catalog-section-head h4 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.student-catalog-section-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 1px solid var(--wc-border);
+  background: var(--wc-surface);
+  color: var(--wc-text-accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.student-catalog-units {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  min-width: 0;
+}
+.student-catalog-unit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border: 1px solid var(--wc-border);
+  border-radius: 14px;
+  background: var(--wc-surface);
+  padding: 12px 14px;
+  min-width: 0;
+}
+.student-catalog-unit-main {
+  flex: 1 1 180px;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.student-catalog-unit-name {
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+.student-catalog-unit-meta {
+  font-size: 13px;
+  color: var(--wc-text-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.student-catalog-unit-code {
+  color: var(--wc-text-accent);
+  font-weight: 700;
+}
+.student-catalog-unit-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.student-catalog-unit-actions button {
+  min-height: 44px;
+  font-size: 15px;
+}
+.student-catalog-empty {
+  color: var(--wc-text-2);
+}

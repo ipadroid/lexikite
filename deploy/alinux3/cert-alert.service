@@ -1,0 +1,10 @@
+[Unit]
+Description=Check the Wordy certificate expiry and alert via Feishu
+After=network-online.target wordy-proxy.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/opt/wordy/tools/cert-alert.sh
+TimeoutStartSec=2min

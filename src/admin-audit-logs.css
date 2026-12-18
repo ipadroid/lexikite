@@ -1,0 +1,226 @@
+.admin-audit .admin-audit-intro {
+  margin: 0 0 16px;
+  color: #626577;
+  font-size: 14px;
+}
+
+.admin-audit .admin-audit-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.admin-audit .admin-audit-filters label {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-audit .admin-audit-filters input,
+.admin-audit .admin-audit-filters select {
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid #d8d6e7;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 14px;
+}
+
+.admin-audit .admin-audit-filter-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-audit button {
+  min-height: 40px;
+}
+
+.admin-audit .admin-audit-count,
+.admin-audit .admin-audit-time,
+.admin-audit .admin-audit-meta,
+.admin-audit .admin-audit-fields,
+.admin-audit .admin-audit-redacted-note {
+  color: #626577;
+  font-size: 13px;
+}
+
+.admin-audit .admin-audit-list {
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid #ececf4;
+  list-style: none;
+}
+
+.admin-audit .admin-audit-item {
+  padding: 14px 0;
+  border-bottom: 1px solid #ececf4;
+}
+
+.admin-audit .admin-audit-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.admin-audit .admin-audit-main {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 6px;
+}
+
+.admin-audit .admin-audit-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-audit .admin-audit-badge {
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: #f0eff8;
+  color: #423c77;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-audit .admin-audit-badge[data-kind="area"] {
+  background: #eef3fb;
+  color: #294c7a;
+}
+
+.admin-audit .admin-audit-badge[data-action="delete"],
+.admin-audit .admin-audit-badge[data-action="disable"],
+.admin-audit .admin-audit-badge[data-action="withdraw"] {
+  background: #f8eee2;
+  color: #77461c;
+}
+
+.admin-audit .admin-audit-badge[data-action="create"],
+.admin-audit .admin-audit-badge[data-action="publish"],
+.admin-audit .admin-audit-badge[data-action="enable"],
+.admin-audit .admin-audit-badge[data-action="restore"] {
+  background: #e9f5ee;
+  color: #245f46;
+}
+
+.admin-audit .admin-audit-summary {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f2230;
+  overflow-wrap: anywhere;
+}
+
+.admin-audit .admin-audit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  overflow-wrap: anywhere;
+}
+
+.admin-audit .admin-audit-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-audit .admin-audit-fields code,
+.admin-audit .admin-audit-meta code,
+.admin-audit .admin-audit-details code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #f4f4fa;
+  font-size: 12px;
+}
+
+.admin-audit .admin-audit-toggle {
+  flex-shrink: 0;
+  min-width: 88px;
+}
+
+.admin-audit .admin-audit-details {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f8f8fc;
+  border: 1px solid #ececf4;
+  display: grid;
+  gap: 12px;
+}
+
+.admin-audit .admin-audit-details h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #2d3042;
+}
+
+.admin-audit .admin-audit-kv {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px 16px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.admin-audit .admin-audit-kv dt {
+  color: #626577;
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+
+.admin-audit .admin-audit-kv dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-audit .admin-audit-changes table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.admin-audit .admin-audit-changes th,
+.admin-audit .admin-audit-changes td {
+  padding: 8px 10px;
+  border: 1px solid #ececf4;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.admin-audit .admin-audit-changes th {
+  background: #f3f2fa;
+  font-weight: 700;
+}
+
+.admin-audit .admin-audit-pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 13px;
+}
+
+@media (max-width: 680px) {
+  .admin-audit .admin-audit-row {
+    flex-direction: column;
+  }
+
+  .admin-audit .admin-audit-pages {
+    justify-content: center;
+  }
+}
