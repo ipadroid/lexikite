@@ -41,3 +41,18 @@
 :where(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:850px){.hero{grid-template-columns:1fr;gap:24px}.hero-copy>p{max-width:40ch}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:425px){.mast nav{gap:10px}.mast-inner{height:60px}.mast nav a{font-size:.89rem}.brand{font-size:1rem}.brand img{width:25px;height:25px}.feature{padding:13px}.feature-grid{gap:8px}.preview{border-radius:12px}}
+
+.walkthrough{border-top:1px solid var(--line);padding-block:32px 38px}
+.walkthrough-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.walkthrough-card{border:1px solid var(--line);border-radius:14px;background:white;overflow:hidden;margin:0}
+.walkthrough-card>a{display:block;aspect-ratio:1440/910;background:#faf4ea;overflow:hidden}
+.walkthrough-card>a:focus-visible{outline-offset:-3px}
+.walkthrough-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s ease}
+.walkthrough-card>a:hover img{transform:scale(1.025)}
+.walkthrough-card figcaption{padding:12px 15px 15px;border-top:1px solid var(--line)}
+.walkthrough-card h3{font-size:1.08rem;font-weight:730;color:var(--ink)}
+.walkthrough-card p,.walkthrough-note{color:var(--muted);font-size:.92rem;line-height:1.65}
+.walkthrough-card p{margin:5px 0}
+.walkthrough-note{margin-top:12px}
+@media(max-width:740px){.walkthrough-grid{grid-template-columns:1fr}.walkthrough-card{max-width:650px}}
+@media(prefers-reduced-motion:reduce){.walkthrough-card img{transition:none}}

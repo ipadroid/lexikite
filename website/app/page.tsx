@@ -12,6 +12,12 @@ const features = [
   { icon: AudioLines, title: '词句可以直接听', text: '支持正常和慢速播放，按需下载语音；已下载录音可以离线播放。', href: '/docs/audio-offline/' },
 ] as const;
 
+const walkthrough = [
+  { image: 'catalog', title: '从教材选单元', text: '按册次展开单元，一眼看见已练与已巩固的进度。', href: '/docs/family/#添加教材或导入卡片' },
+  { image: 'study', title: '用卡片学词句', text: '看词义、听发音、读例句。从一张卡片开始。', href: '/docs/practice/#先看卡片再做题' },
+  { image: 'question', title: '做一道中译英', text: '从中文想起单词，输入英文，再核对答案。', href: '/docs/practice/#七种题型' },
+] as const;
+
 export default function Home() {
   return <>
     <header className="mast">
@@ -45,6 +51,16 @@ export default function Home() {
           <Icon className="feat-icon" size={21} aria-hidden />
           <h3>{title}</h3><p>{text}</p><span className="feat-more">查看用法 <ChevronRight size={15} aria-hidden /></span>
         </Link>)}</div>
+      </section>
+      <section className="walkthrough" aria-labelledby="walkthrough-title">
+        <div className="section-top"><p className="eyebrow"><BookOpen size={17} aria-hidden />操作界面</p><h2 id="walkthrough-title">从选单元到做一道题</h2></div>
+        <div className="walkthrough-grid">{walkthrough.map(({ image, title, text, href }) => <figure key={image} className="walkthrough-card">
+          <a href={`/screenshots/${image}.webp`} aria-label={`查看完整截图：${title}`}>
+            <img src={`/screenshots/${image}.webp`} alt={`LexiKite 真实应用截图：${title}`} width={1440} height={910} loading="lazy" />
+          </a>
+          <figcaption><h3>{title}</h3><p>{text}</p><Link className="feat-more" href={href}>查看步骤 <ChevronRight size={15} aria-hidden /></Link></figcaption>
+        </figure>)}</div>
+        <p className="walkthrough-note">真实界面截图 · 学习档案、教材和词句均为演示数据</p>
       </section>
       <section className="end-note"><div><h2>第一次用，从一个单元开始。</h2><p>选教材、挑档案、做完一轮练习，再看学习记录。</p></div><Link className="secondary" href="/docs/getting-started/">查看图文指南 <ChevronRight size={17} aria-hidden /></Link></section>
     </main>

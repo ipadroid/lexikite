@@ -24,3 +24,5 @@ npm run test:export
 4. 发布后验收首页、文档深链接、中文搜索、截图及移动端。若要手动发版，在 `website/` 已构建并验收后，用 `npx --yes wrangler@4 pages deploy --branch=main`；Wrangler 从 `wrangler.toml` 读取项目与输出目录。
 
 应用独立部署。官网的「打开应用」指向 NexDev 公开的体验入口，不会通过 Pages 代理或迁移应用。
+
+补充的操作图解来自实际 Web 前端的隔离构建，以演示家庭、卡片和进度数据驱动，未使用真实账户或学习记录。
