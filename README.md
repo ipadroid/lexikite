@@ -4,6 +4,8 @@
 
 **本地优先，不依赖互联网**：词典、语音合成、判分与复习调度全部在本机完成；断网时已缓存的页面、录音和练习仍然可用，恢复连接后自动补传。
 
+> **产品与在线指南**：[LexiKite 官网](https://lexikite.pages.dev/) · [在线用户指南](https://lexikite.pages.dev/docs/)
+
 > **首次使用请看 [用户手册](docs/manual/USER_MANUAL.md)** —— 面向家长和学生的完整操作说明。
 
 ---

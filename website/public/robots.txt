@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lexikite.pages.dev/sitemap.xml
