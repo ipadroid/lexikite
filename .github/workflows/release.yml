@@ -1,0 +1,115 @@
+name: Release packages
+
+on:
+  push:
+    branches: [main]
+    paths: [VERSION, 'cmd/**', 'internal/**', 'src/**', 'public/**', 'scripts/**', 'go.*', 'package*.json', '.github/workflows/release.yml']
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-packages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    name: Package • ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: linux-amd64, runner: ubuntu-24.04 }
+          - { target: windows-amd64, runner: windows-2022 }
+          - { target: macos-amd64, runner: macos-15-intel }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-go@v5
+        with: { go-version: '1.26.11' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm }
+      - name: Verify version and target
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          version=$(bash scripts/release-version.sh)
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then bash scripts/release-version.sh "$GITHUB_REF_NAME"; fi
+          reported="$(go env GOOS)-$(go env GOARCH)"
+          if [[ "$reported" == darwin-* ]]; then reported="macos-${reported#darwin-}"; fi
+          test "$reported" = "$TARGET"
+          printf 'RELEASE_NAME=LexiKite-%s-%s\n' "$version" "$TARGET" >> "$GITHUB_ENV"
+      - name: Build release files from a clean staging directory
+        shell: bash
+        env: { CGO_ENABLED: '0' }
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run build
+          node scripts/stage-release.mjs "$RELEASE_NAME"
+      - name: Archive macOS or Linux package
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release/out release/extracted
+          tar -czf "release/out/$RELEASE_NAME.tar.gz" -C release/stage "$RELEASE_NAME"
+          tar -xzf "release/out/$RELEASE_NAME.tar.gz" -C release/extracted
+      - name: Archive Windows package
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force release/out, release/extracted | Out-Null
+          $archive = "release/out/$env:RELEASE_NAME.zip"
+          Compress-Archive -LiteralPath "release/stage/$env:RELEASE_NAME" -DestinationPath $archive
+          Expand-Archive -LiteralPath $archive -DestinationPath release/extracted
+      - name: Verify extracted release
+        shell: bash
+        run: node scripts/smoke-release.mjs "release/extracted/$RELEASE_NAME"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: release/out/*
+          if-no-files-found: error
+  draft:
+    if: github.ref_type == 'tag' && startsWith(github.ref_name, 'v')
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { path: release/out, merge-multiple: true }
+      - name: Verify tag, asset list and checksums; upload only to a draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version=$(bash scripts/release-version.sh "$TAG")
+          commit=$(git rev-parse 'HEAD^{commit}')
+          remote=$(git ls-remote origin "refs/tags/$TAG^{}" | cut -f1)
+          if [[ -z "$remote" ]]; then remote=$(git ls-remote origin "refs/tags/$TAG" | cut -f1); fi
+          test "$remote" = "$commit"
+          cd release/out
+          files=("LexiKite-$version-linux-amd64.tar.gz" "LexiKite-$version-macos-amd64.tar.gz" "LexiKite-$version-windows-amd64.zip")
+          for file in "${files[@]}"; do test -s "$file"; done
+          test "$(find . -maxdepth 1 -type f | wc -l)" -eq 3
+          sha256sum "${files[@]}" > SHA256SUMS
+          sha256sum --check SHA256SUMS
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            test "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true
+          else
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --title "LexiKite $TAG" --notes-file ../../docs/distribution/RELEASE_NOTES.md
+          fi
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber "${files[@]}" SHA256SUMS

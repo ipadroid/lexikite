@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"log"
 	"log/slog"
@@ -18,7 +19,13 @@ import (
 	"time"
 )
 
+var releaseVersion = "dev"
+
 func main() {
+	if len(os.Args) == 2 && os.Args[1] == "--version" {
+		fmt.Println("LexiKite", releaseVersion)
+		return
+	}
 	if len(os.Args) > 1 && os.Args[1] == "init-admin" {
 		os.Exit(runInitAdminCLI(os.Args[2:], os.Stdin, os.Stdout, os.Stderr))
 	}
