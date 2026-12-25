@@ -16,14 +16,14 @@ type practicePrompt struct {
 	// AnswerKind 为附加字段（不入冻结试卷结构）：前端据此决定单行/多行输入，缺失时按单行处理，不得泄露听写答案。
 	AnswerKind string `json:"answerKind,omitempty"`
 	// CardID 为附加字段（旧客户端忽略）：前端据此在题卡右上角渲染当前题的收藏星形，缺失时不渲染。
-	CardID     string `json:"cardId,omitempty"`
-	Heading    string   `json:"heading"`
-	Detail     string   `json:"detail,omitempty"`
-	Emoji      string   `json:"emoji,omitempty"`
-	AudioText  string   `json:"audioText,omitempty"`
-	IPA        string   `json:"ipa,omitempty"`
-	Tokens     []string `json:"tokens,omitempty"`
-	Hint       string   `json:"hint,omitempty"`
+	CardID    string   `json:"cardId,omitempty"`
+	Heading   string   `json:"heading"`
+	Detail    string   `json:"detail,omitempty"`
+	Emoji     string   `json:"emoji,omitempty"`
+	AudioText string   `json:"audioText,omitempty"`
+	IPA       string   `json:"ipa,omitempty"`
+	Tokens    []string `json:"tokens,omitempty"`
+	Hint      string   `json:"hint,omitempty"`
 }
 
 type practiceFeedback struct {
