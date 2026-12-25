@@ -111,7 +111,12 @@ func openReadPool(filename string, n int) (*sql.DB, error) {
 	q.Add("_pragma", "foreign_keys(ON)")
 	q.Add("_pragma", "cache_size(-4096)")
 	q.Add("_pragma", "query_only(ON)")
-	u := url.URL{Scheme: "file", Path: abs, RawQuery: q.Encode()}
+	// SQLite file URIs use forward slashes and /C:/... for Windows drive paths.
+	uriPath := filepath.ToSlash(abs)
+	if filepath.VolumeName(abs) != "" && !strings.HasPrefix(uriPath, "/") {
+		uriPath = "/" + uriPath
+	}
+	u := url.URL{Scheme: "file", Path: uriPath, RawQuery: q.Encode()}
 	db, err := sql.Open("sqlite", u.String())
 	if err != nil {
 		return nil, err
