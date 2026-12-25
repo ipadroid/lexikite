@@ -1,10 +1,31 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { parseLatestRelease, releasesUrl } from '../lib/releases.ts';
+
+const published = {
+  tag_name: 'v0.1.0', draft: false, prerelease: false, published_at: '2026-12-25T00:00:00Z',
+  html_url: 'https://example.invalid/forged',
+  assets: [
+    { name: 'LexiKite-windows-amd64.zip', browser_download_url: releasesUrl + '/download/v0.1.0/LexiKite-windows-amd64.zip' },
+    { name: 'unsafe.zip', browser_download_url: 'javascript:alert(1)' },
+    { name: 'old.zip', browser_download_url: releasesUrl + '/download/v0.0.1/old.zip' },
+  ],
+};
+const latest = parseLatestRelease(published);
+assert.ok(latest);
+assert.equal(latest.tag, 'v0.1.0');
+assert.equal(latest.url, releasesUrl + '/tag/v0.1.0');
+assert.deepEqual(latest.assets.map((asset) => asset.name), ['LexiKite-windows-amd64.zip']);
+assert.equal(parseLatestRelease({ ...published, draft: true }), null);
+assert.equal(parseLatestRelease({ ...published, prerelease: true }), null);
+assert.equal(parseLatestRelease({ ...published, tag_name: 'v0.1.0-rc.1' }), null);
+assert.equal(parseLatestRelease(null), null);
 
 const root = resolve('out');
 const pages = [
   ['', '把课本里的词句'],
+  ['download', '下载与版本'],
   ['docs', '用户手册'],
   ['docs/getting-started', '快速开始'],
   ['docs/family', '家长指南'],
@@ -26,6 +47,7 @@ for (const [path, title] of pages) {
   for (const [, url] of html.matchAll(/(?:href|src)="(\/(?!\/)[^"#?]+)(?:[^"]*)"/g)) {
     const dest = decodeURIComponent(url).replace(/\/$/, '');
     if (!dest || dest.startsWith('/_next/')) continue;
+    if (dest === '/download') await render('download');
     if (dest.startsWith('/docs')) await render(dest.slice(1));
     if (dest.startsWith('/screenshots/')) {
       const asset = await readFile(root + dest);
@@ -36,7 +58,11 @@ for (const [path, title] of pages) {
 const search = await readFile(root + '/api/search', 'utf8');
 assert.doesNotThrow(() => JSON.parse(search));
 assert.match(search, /教材/);
-assert.match(await readFile(root + '/sitemap.xml', 'utf8'), /\/docs\/practice/);
+const sitemap = await readFile(root + '/sitemap.xml', 'utf8');
+assert.match(sitemap, /\/docs\/practice/);
+assert.match(sitemap, /\/download\//);
+assert.ok((await render('download')).includes(releasesUrl));
+assert.match(await render(''), /href="\/download\/"/);
 const top = await readdir(root);
 assert.ok(!top.includes('data') && !top.includes('src') && !top.includes('.git'));
-console.log('中文首页、6 篇文档、静态索引、sitemap 和截图均通过静态产物验证。');
+console.log('中文首页、6 篇文档、下载页、发布数据校验、静态索引、sitemap 和截图均通过验证。');

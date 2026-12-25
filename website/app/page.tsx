@@ -23,7 +23,7 @@ export default function Home() {
     <header className="mast">
       <div className="frame mast-inner">
         <Link href="/" className="brand"><img src="/lexikite.svg" alt="" width={35} height={35} />LexiKite</Link>
-        <nav aria-label="站点导航"><Link href="/docs/">用户手册</Link><a href={site.app}>打开应用 <ArrowUpRight size={15} aria-hidden /></a></nav>
+        <nav aria-label="站点导航"><Link href="/download/">下载</Link><Link href="/docs/">用户手册</Link><a href={site.app}>打开应用 <ArrowUpRight size={15} aria-hidden /></a></nav>
       </div>
     </header>
     <main className="frame">

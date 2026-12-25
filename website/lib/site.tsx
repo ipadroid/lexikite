@@ -14,6 +14,7 @@ export const navigation: BaseLayoutProps = {
   },
   themeSwitch: { enabled: false },
   links: [
+    { type: 'main', text: '下载与版本', url: '/download/' },
     { type: 'main', text: '打开应用', url: site.app, external: true },
   ],
 };

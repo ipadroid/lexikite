@@ -56,3 +56,18 @@
 .walkthrough-note{margin-top:12px}
 @media(max-width:740px){.walkthrough-grid{grid-template-columns:1fr}.walkthrough-card{max-width:650px}}
 @media(prefers-reduced-motion:reduce){.walkthrough-card img{transition:none}}
+
+.release-page{max-width:920px;padding-block:clamp(24px,6vw,82px) 12px}
+.release-page h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.18;font-weight:820;color:var(--ink);margin:8px 0 12px}
+.release-intro,.release-card p{color:var(--muted);line-height:1.75}
+.release-intro a{text-decoration:underline;color:var(--accent)}
+.release-card{padding:clamp(16px,4vw,29px);margin-block:22px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.release-card h2{color:var(--ink);font-weight:760;font-size:clamp(1.25rem,3vw,1.65rem);margin-bottom:8px}
+.release-version{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.release-version strong{font-size:1.28rem;color:var(--accent)}
+.release-version span{font-size:.92rem;color:var(--muted)}
+.release-assets{display:grid;gap:7px;margin:8px 0}
+.release-assets a{display:flex;align-items:center;min-height:44px;gap:8px;border-radius:8px;padding:7px 10px;background:#f5faf9;color:var(--accent);overflow-wrap:anywhere}
+.release-assets svg{flex:none}
+.release-assets a:hover{text-decoration:underline}
+.release-actions{margin-top:16px}
