@@ -1,0 +1,85 @@
+name: Native build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    name: Native • ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux-amd64
+            runner: ubuntu-24.04
+            module: linux
+            triple: x86_64-unknown-linux-gnu
+            suffix: ''
+          - platform: windows-amd64
+            runner: windows-2022
+            module: windows
+            triple: x86_64-pc-windows-gnu
+            suffix: .exe
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install Windows CGO compiler
+        if: runner.os == 'Windows'
+        id: msys2
+        uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e # v2
+        with:
+          msystem: UCRT64
+          install: mingw-w64-ucrt-x86_64-gcc
+      - name: Add Windows compiler to PATH
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          MSYS_ROOT: ${{ steps.msys2.outputs.msys2-location }}
+        run: |
+          $bin = Join-Path $env:MSYS_ROOT 'ucrt64/bin'
+          if (-not (Test-Path (Join-Path $bin 'gcc.exe'))) { throw 'GCC not found' }
+          $bin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Build web application
+        shell: bash
+        run: |
+          npm ci
+          npm run build
+      - name: Build API and native speech worker
+        shell: bash
+        env:
+          MODULE_OS: ${{ matrix.module }}
+          TRIPLE: ${{ matrix.triple }}
+          EXE_SUFFIX: ${{ matrix.suffix }}
+        run: |
+          set -euo pipefail
+          mkdir -p bin
+          CGO_ENABLED=0 go build -o "bin/wordy$EXE_SUFFIX" ./cmd/api
+          CC=gcc CGO_ENABLED=1 sh scripts/setup-go-tts.sh
+          # Install the pinned platform's shared libraries into the smoke-test
+          # runtime directory, not into Git. Windows loads DLLs beside the exe.
+          native="$(go list -m -f '{{.Dir}}' "github.com/k2-fsa/sherpa-onnx-go-$MODULE_OS")/lib/$TRIPLE"
+          if [[ "$MODULE_OS" == windows ]]; then
+            mv bin/wordy-tts bin/wordy-tts.exe
+            native="$(cygpath -u "$native")"
+            cp "$native/"*.dll bin/
+          else
+            cp "$native/"*.so* bin/
+          fi
+      - name: Smoke test API, web app, and Kokoro model loading
+        shell: bash
+        run: node scripts/smoke-native-build.mjs

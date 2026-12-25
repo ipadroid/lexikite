@@ -252,3 +252,9 @@ make security    # npm audit + 固定版本 govulncheck
 ## 开源许可
 
 项目自有源代码采用 [Apache-2.0](LICENSE)。第三方依赖和素材适用各自的许可；模型权重、品牌标识和产品截图不随源代码一并授权。详见[第三方许可说明](THIRD_PARTY_NOTICES.md)。
+
+## Linux 和 Windows 自动构建
+
+GitHub Actions 的 [Native build](.github/workflows/native-build.yml) 在 Linux x86_64 和 Windows x86_64 原生环境构建 Web、Go API 与语音 worker。Windows 使用 MSYS2 UCRT64 GCC；两端从 `go.mod` 固定的 sherpa-onnx-go 平台模块取得动态库，不把二进制依赖或模型提交到 Git。流水线校验 Kokoro 模型包，启动服务并检查模型加载、API 和网页。
+
+这是构建验证，不是 Windows 安装包发布。上面的 `make package` 仍适用于 macOS / Linux。
